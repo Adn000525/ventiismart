@@ -1,0 +1,3864 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VentiSmart Pro v4.0 - Calculateur Expert Algérie</title>
+	<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1a5276">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --primary: #1a5276;
+            --secondary: #117864;
+            --accent: #e74c3c;
+            --warning: #f39c12;
+            --success: #27ae60;
+            --light: #f8f9fa;
+            --dark: #2c3e50;
+            --info: #3498db;
+            --danger: #e74c3c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        /* HEADER STYLES */
+        .header-container {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            padding: 20px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+        
+        .logo-container {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 25px;
+            border: 3px solid white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+            background: white;
+        }
+        
+        .logo-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        .title-container {
+            flex: 1;
+        }
+        
+        .main-title {
+            color: var(--primary);
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        .version-badge {
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-left: 20px;
+        }
+        
+        /* FOOTER STYLES */
+        .footer-container {
+            background: white;
+            border-radius: 12px;
+            margin-top: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            padding: 25px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer-container::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+        }
+        
+        .signature-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .signature-name {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        
+        .signature-title {
+            color: var(--dark);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .signature-company {
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .signature-contact {
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        .copyright {
+            color: #888;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            text-align: center;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+        
+        /* MAIN CONTENT */
+        .app-container {
+            max-width: 1800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            grid-gap: 20px;
+        }
+        
+        .sidebar {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            height: fit-content;
+        }
+        
+        .sidebar-section {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+        
+        .sidebar-title {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        .input-group label {
+            display: block;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .input-group input, 
+        .input-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .ventilator-input {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .btn-info {
+            background: var(--info);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .scenarios-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 10px;
+        }
+        
+        .scenario-item {
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        
+        .scenario-item:hover {
+            background: #e8f4fc;
+        }
+        
+        .scenario-item.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .scenario-date {
+            font-size: 0.8rem;
+            color: #888;
+        }
+        
+        .scenario-item.active .scenario-date {
+            color: #ddd;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-gap: 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-top: 5px solid var(--primary);
+        }
+        
+        .card-title {
+            font-size: 1.1rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .card-title .icon {
+            font-size: 1.5rem;
+        }
+        
+        .summary { grid-column: span 4; border-top-color: var(--secondary); }
+        .current { grid-column: span 8; border-top-color: #f39c12; }
+        .recommendations { grid-column: span 6; border-top-color: var(--success); }
+        .ventilation { grid-column: span 6; border-top-color: #3498db; }
+        .analysis { grid-column: span 12; border-top-color: #9b59b6; }
+        .roi { grid-column: span 6; border-top-color: #e67e22; }
+        .knowledge { grid-column: span 6; border-top-color: #16a085; }
+        .report { grid-column: span 12; border-top-color: #1abc9c; }
+        
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .kpi {
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .kpi-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .kpi-label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        .alert {
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            background: #fff5f5;
+        }
+        
+        .warning {
+            border-left-color: var(--warning);
+            background: #fff9e6;
+        }
+        
+        .success {
+            border-left-color: var(--success);
+            background: #f0fff4;
+        }
+        
+        .info {
+            border-left-color: var(--info);
+            background: #e8f4fc;
+        }
+        
+        .ventilation-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .ventilation-table th {
+            background: #f8f9fa;
+            padding: 12px;
+            text-align: left;
+            color: var(--dark);
+            font-weight: 600;
+            border-bottom: 2px solid #dee2e6;
+        }
+        
+        .ventilation-table td {
+            padding: 12px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .ventilation-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .status-good {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .status-info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .time-slider {
+            margin: 20px 0;
+        }
+        
+        .time-display {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .time-value {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: #e0e0e0;
+            outline: none;
+        }
+        
+        .report-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .email-form {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .email-form.active {
+            display: block;
+        }
+        
+        .email-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        /* ROI Calculator Styles */
+        .roi-inputs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .roi-result {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .roi-chart {
+            width: 100%;
+            height: 200px;
+            margin-top: 20px;
+        }
+        
+        /* Knowledge Base Styles */
+        .knowledge-search {
+            margin-bottom: 20px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+        
+        .knowledge-categories {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .category-btn {
+            padding: 8px 16px;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .category-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .category-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .knowledge-content {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .knowledge-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--info);
+        }
+        
+        .knowledge-item h4 {
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        
+        .knowledge-item p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        @media (max-width: 1200px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+            .main-content {
+                grid-template-columns: repeat(6, 1fr);
+            }
+            .summary, .current, .recommendations, .ventilation, .roi, .knowledge {
+                grid-column: span 3;
+            }
+            .roi-inputs {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            .summary, .current, .recommendations, .ventilation, .analysis, .roi, .knowledge, .report {
+                grid-column: span 1;
+            }
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+                padding: 15px;
+            }
+            .logo-container {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            .version-badge {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .spinner {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Styles spécifiques Algérie */
+        .algeria-badge {
+            background: linear-gradient(90deg, #006633, #00cc66);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-left: 10px;
+        }
+        
+        .padcooling-alert {
+            background: linear-gradient(90deg, #e8f4fc, #d1ecf1);
+            border-left: 4px solid #3498db;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+        
+        .currency-toggle {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .currency-btn {
+            flex: 1;
+            padding: 8px;
+            border: 2px solid #ddd;
+            background: #f8f9fa;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: center;
+        }
+        
+        .currency-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .scenario-manager {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER AVEC LOGO ET TITRE -->
+    <div class="header-container">
+        <div class="logo-container">
+            <img src="logo.png" class="logo-img" alt="Logo Inoiatech Biocybernétiques" id="logo-img" 
+                 onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIiByeD0iMTAiIGZpbGw9IiMxYTUyNzYiLz4KPHBhdGggZD0iTTIwIDI1TDQwIDQ1TDYwIDI1IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNMjAgNDVMNDAgNjVMNjAgNDUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo='">
+        </div>
+        <div class="title-container">
+            <h1 class="main-title">VentiSmart Pro v4.0 <span class="algeria-badge">🇩🇿 ALGÉRIE</span></h1>
+            <p class="subtitle">Calculateur Expert de Ventilation Avicole - Données réalistes marché algérien</p>
+        </div>
+        <div class="version-badge">VERSION FINALE</div>
+    </div>
+
+    <!-- CONTENU PRINCIPAL -->
+    <div class="app-container">
+        <!-- SIDEBAR - INPUTS -->
+        <div class="sidebar">
+            <div class="sidebar-section">
+                <h2 class="sidebar-title">⚙️ Paramètres Algérie</h2>
+                
+                <div class="currency-toggle">
+                    <div class="currency-btn active" onclick="setCurrency('EUR')">EUR €</div>
+                    <div class="currency-btn" onclick="setCurrency('DZD')">DZD DA</div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="surface">Surface bâtiment (m²)</label>
+                    <input type="number" id="surface" min="100" max="5000" step="10" value="1000">
+                </div>
+                
+                
+                <div class="input-group">
+                    <label for="buildingWidth">Largeur bâtiment (m) <small>(optionnel — si vide, estimation automatique)</small></label>
+                    <input type="number" id="buildingWidth" min="6" max="30" step="0.1" placeholder="Ex: 12">
+                </div>
+
+                <div class="input-group">
+                    <label for="buildingHeight">Hauteur utile (m) <small>(optionnel — hauteur d’air, ex: 2.8–3.5m)</small></label>
+                    <input type="number" id="buildingHeight" min="2" max="6" step="0.1" placeholder="Ex: 3.2">
+                </div>
+
+
+                <div class="input-group">
+                    <label for="staticLoss">Pertes / Pression statique <small>(impact sur le débit réel)</small></label>
+                    <select id="staticLoss">
+                        <option value="0">Faible (bâtiment propre, entrées optimisées) — 0%</option>
+                        <option value="0.15" selected>Moyenne (filets/volets, encrassement léger) — -15%</option>
+                        <option value="0.30">Élevée (pad, filets, résistances) — -30%</option>
+                        <option value="0.40">Très élevée (pad + encrassement + obstacles) — -40%</option>
+                    </select>
+                </div>
+
+<div class="input-group">
+                    <label for="density">Densité d'élevage (kg/m²) <small>max 35kg/m² Algérie</small></label>
+                    <input type="number" id="density" min="5" max="35" step="0.1" value="15">
+                </div>
+                
+                <div class="input-group">
+                    <label for="externalTemp">Température extérieure (°C)</label>
+                    <input type="number" id="externalTemp" min="-10" max="50" step="0.5" value="35">
+                </div>
+                
+                <div class="input-group">
+                    <label for="humidity">Humidité relative (%)</label>
+                    <input type="number" id="humidity" min="10" max="100" step="1" value="60">
+                </div>
+                
+                <div class="input-group">
+                    <label for="age">Âge du cheptel (jours)</label>
+                    <input type="number" id="age" min="1" max="100" step="1" value="42">
+                </div>
+                
+                <div class="input-group">
+                    <label for="targetWeight">Poids cible par sujet (kg)</label>
+                    <input type="number" id="targetWeight" min="0.5" max="5" step="0.1" value="3.0">
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <h2 class="sidebar-title">🌀 Ventilateurs Algérie</h2>
+                <div class="input-group">
+                    <label>Configuration réaliste pour 1000 m²</label>
+                    <div style="font-size: 0.9rem; color: #666; margin: 10px 0;">
+                        <div>• 4 petits (15k m³/h)</div>
+                        <div>• 6 moyens (22k m³/h)</div>
+                        <div>• 4 grands (42k m³/h)</div>
+                    </div>
+                </div>
+                
+                <div id="ventilators-container">
+                    <div class="ventilator-input">
+                        <input type="number" placeholder="Capacité (m³/h)" value="22000">
+                        <input type="number" placeholder="Nombre" value="6" min="1">
+                    </div>
+                    <div class="ventilator-input">
+                        <input type="number" placeholder="Capacité (m³/h)" value="42000">
+                        <input type="number" placeholder="Nombre" value="4" min="1">
+                    </div>
+                </div>
+                <button class="btn btn-warning" onclick="addVentilator()">+ Ajouter ventilateur</button>
+                <button class="btn btn-info" onclick="loadAlgeriaConfig()" style="margin-top: 10px;">
+                    🇩🇿 Charger config Algérie
+                </button>
+            </div>
+            
+            <div class="sidebar-section">
+                <h2 class="sidebar-title">💰 Paramètres ROI</h2>
+                
+                <div class="input-group">
+                    <label for="electricityCost">Coût électricité (<span id="currency-symbol">€</span>/kWh)</label>
+                    <input type="number" id="electricityCost" min="0.05" max="0.50" step="0.01" value="0.15">
+                </div>
+                
+                <div class="input-group">
+                    <label for="fanPower">Puissance ventilateur moyenne (kW)</label>
+                    <input type="number" id="fanPower" min="0.1" max="10" step="0.1" value="1.1">
+                </div>
+                
+                <div class="input-group">
+                    <label for="chickenPrice">Prix poulet (<span id="currency-symbol2">€</span>/kg)</label>
+                    <input type="number" id="chickenPrice" min="1" max="5" step="0.1" value="2.5">
+                </div>
+                
+                <div class="input-group">
+                    <label for="fanCost">Coût ventilateur moyen (<span id="currency-symbol3">€</span>)</label>
+                    <input type="number" id="fanCost" min="100" max="5000" step="100" value="850">
+                </div>
+                
+                <div class="input-group">
+                    <label for="operationHours">Heures fonctionnement/jour</label>
+                    <input type="number" id="operationHours" min="1" max="24" step="1" value="18">
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <h2 class="sidebar-title">💾 Scénarios</h2>
+                <div class="scenarios-list" id="scenarios-list">
+                    <!-- Scénarios seront chargés ici -->
+                </div>
+                <div class="scenario-manager">
+                    <button class="btn btn-success" onclick="saveScenario()" style="width: 100%; margin-bottom: 10px;">
+                        💾 Sauvegarder scénario
+                    </button>
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <h2 class="sidebar-title">📊 Actions</h2>
+                <button class="btn btn-success" onclick="calculateVentilation()" style="margin-bottom: 10px; width: 100%;">
+                    ⚡ Calculer ventilation
+                </button>
+                <button class="btn btn-primary" onclick="optimizeVentilation()" style="margin-bottom: 10px; width: 100%;">
+                    🎯 Optimiser (rapprocher les indices de l’idéal)
+                </button>
+
+                <button class="btn btn-primary" onclick="calculateROI()" style="margin-bottom: 10px; width: 100%;">
+                    🧮 Calculer ROI
+                </button>
+                <button class="btn btn-danger" onclick="generatePDF()" style="margin-bottom: 10px; width: 100%;">
+                    📄 Générer rapport PDF
+                </button>
+                <button class="btn btn-info" onclick="showAlgeriaSuppliers()" style="margin-bottom: 10px; width: 100%;">
+                    🏭 Fournisseurs Algérie
+                </button>
+            </div>
+        </div>
+        
+        <!-- MAIN CONTENT - OUTPUTS -->
+        <div class="main-content">
+            <!-- LOADING -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Calcul en cours...</p>
+            </div>
+            
+            <!-- SUMMARY -->
+            <div class="card summary">
+                <div class="card-title">
+                    <span>📊 Résumé</span>
+                    <span class="icon">🎯</span>
+                </div>
+                <div class="kpi-grid">
+                    <div class="kpi">
+                        <div class="kpi-value" id="total-weight">15,000</div>
+                        <div class="kpi-label">Poids total (kg)</div>
+                    </div>
+                    <div class="kpi">
+                        <div class="kpi-value" id="animal-count">5,000</div>
+                        <div class="kpi-label">Nombre d'animaux</div>
+                    </div>
+                    <div class="kpi">
+                        <div class="kpi-value" id="building-volume">3,200</div>
+                        <div class="kpi-label">Volume bâtiment (m³)</div>
+                    </div>
+                    <div class="kpi">
+                        <div class="kpi-value" id="thi-index">80.5</div>
+                        <div class="kpi-label">Indice THI</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CURRENT SITUATION -->
+            <div class="card current">
+                <div class="card-title">
+                    <span>🌡️ Situation Actuelle</span>
+                    <span class="icon">📊</span>
+                </div>
+                <div class="alert" id="thi-alert">
+                    <strong>🚨 STRESS THERMIQUE CRITIQUE:</strong> THI à 80.5 - Pad-cooling OBLIGATOIRE
+                </div>
+                <div class="alert padcooling-alert" id="padcooling-alert">
+                    <strong>💧 PAD-COOLING REQUIS:</strong> THI > 80 - Système de refroidissement nécessaire
+                </div>
+                
+                <div class="time-slider">
+                    <div class="time-display">
+                        <span>Durée ventilation recommandée:</span>
+                        <span class="time-value" id="ventilation-time">24h/24 (URGENCE)</span>
+                    </div>
+                    <input type="range" id="time-slider" min="0" max="24" value="24" oninput="updateTimeDisplay()">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: #666;">
+                        <span>0h</span>
+                        <span>8h</span>
+                        <span>16h</span>
+                        <span>24h</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- RECOMMANDATIONS -->
+            <div class="card recommendations">
+                <div class="card-title">
+                    <span>✅ Recommandations Algérie</span>
+                    <span class="icon">🇩🇿</span>
+                </div>
+                <div class="alert success" id="fan-recommendation">
+                    <strong>🌀 CONFIGURATION RÉALISTE:</strong> 14 ventilateurs (4p + 6m + 4g)
+                </div>
+                <div class="alert warning">
+                    <strong>💧 PAD-COOLING:</strong> Activer immédiatement (5 min ON / 25 min OFF)
+                </div>
+                <div class="alert info">
+                    <strong>⚡ GROUPE ÉLECTROGÈNE:</strong> Obligatoire en Algérie
+                </div>
+                <div class="alert success">
+                    <strong>🏭 FOURNISSEURS:</strong> ELVATEC Alger, ORAC, Agro-Algérie
+                </div>
+                <div class="alert success">
+                    <strong>💰 INVESTISSEMENT:</strong> 25,000-30,000 € (3.6-4.4M DA)
+                </div>
+            </div>
+            
+            
+            <!-- OPTIMISATION -->
+            <div class="card" id="optimizationOutput" style="display:none;">
+                <div class="card-title">
+                    <span>🧭 Plan d’optimisation</span>
+                    <span class="icon">🎯</span>
+                </div>
+                <div id="optimizationText" style="line-height:1.6;"></div>
+                <div id="applyOptimization" style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(0,0,0,0.08);">
+                    <div style="font-weight:600;margin-bottom:6px;">⚙️ Ajustements suggérés (semi-auto)</div>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;">
+                        <div style="min-width:260px;flex:1;">
+                            <label for="recommendedStaticLoss" style="display:block;font-size:0.9rem;margin-bottom:4px;">Pertes/pression statique recommandées</label>
+                            <select id="recommendedStaticLoss" style="width:100%;padding:8px;border-radius:10px;border:1px solid rgba(0,0,0,0.12);">
+                                <option value="0">Faible — 0%</option>
+                                <option value="0.15" selected>Moyenne — -15%</option>
+                                <option value="0.30">Élevée — -30%</option>
+                                <option value="0.40">Très élevée — -40%</option>
+                            </select>
+                            <div style="opacity:0.75;font-size:0.85rem;margin-top:6px;">
+                                Astuce : si ton bâtiment est “lourd” (pad + filets + encrassement), reste sur -30% à -40%.
+                            </div>
+                        </div>
+                        <div style="min-width:240px;flex:1;">
+                            <div style="font-size:0.9rem;margin-bottom:4px;">Objectif vitesse d’air (m/s)</div>
+                            <div id="targetAirSpeedHint" style="padding:10px;border-radius:12px;background:rgba(26,82,118,0.08);">
+                                —
+                            </div>
+                        </div>
+                        <div>
+                            <button class="btn btn-success" onclick="applyOptimization()" style="white-space:nowrap;">
+                                ✅ Appliquer ces réglages & recalculer
+                            </button>
+                        </div>
+                    </div>
+                    <div style="margin-top:10px;opacity:0.75;font-size:0.85rem;">
+                        Remarque : on applique uniquement des paramètres “sûrs” (ex: pertes/pression). La densité et le parc ventilateurs restent à ta main.
+                    </div>
+                </div>
+            </div>
+
+<!-- VENTILATION CALCUL -->
+            <div class="card ventilation">
+                <div class="card-title">
+                    <span>💨 Calculs Ventilation</span>
+                    <span class="icon">🧮</span>
+                </div>
+                <table class="ventilation-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 25%;">Paramètre</th>
+                            <th style="width: 25%;">Valeur</th>
+                            <th style="width: 25%;">Besoin</th>
+                            <th style="width: 25%;">Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ventilation minimum</td>
+                            <td id="min-vent-value">22,500 m³/h</td>
+                            <td id="min-fans-needed">4 ventilateurs</td>
+                            <td><span class="status-badge status-good">OK</span></td>
+                        </tr>
+                        <tr>
+                            <td>Ventilation tunnel</td>
+                            <td id="tunnel-vent-value">90,000 m³/h</td>
+                            <td id="tunnel-fans-needed">12 ventilateurs</td>
+                            <td><span class="status-badge status-warning">DÉFICIT</span></td>
+                        </tr>
+                        <tr>
+                            <td>Capacité totale</td>
+                            <td id="total-capacity">340,000 m³/h</td>
+                            <td id="total-fans-needed">14 ventilateurs</td>
+                            <td><span class="status-badge status-good">SUFFISANT</span></td>
+                        </tr>
+                        <tr>
+                            <td>Pad-cooling</td>
+                            <td id="padcooling-status">OBLIGATOIRE</td>
+                            <td>THI > 80</td>
+                            <td><span class="status-badge status-danger">URGENT</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- ANALYSE DÉTAILLÉE -->
+            <div class="card analysis">
+                <div class="card-title">
+                    <span>📈 Analyse Détaillée</span>
+                    <span class="icon">🔍</span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <h3 style="color: var(--primary); margin-bottom: 15px;">📊 Ventilateurs Disponibles</h3>
+                        <table class="ventilation-table">
+                            <thead>
+                                <tr>
+                                    <th>Capacité (m³/h)</th>
+                                    <th>Nombre</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="fans-table">
+                                <!-- Dynamically filled -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                        <h3 style="color: var(--primary); margin-bottom: 15px;">📋 Recommandations par Âge</h3>
+                        <table class="ventilation-table">
+                            <thead>
+                                <tr>
+                                    <th>Âge (jours)</th>
+                                    <th>Temp. cible</th>
+                                    <th>Ventilation</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1-7</td>
+                                    <td>32-34°C</td>
+                                    <td>0.5 m³/h/kg</td>
+                                </tr>
+                                <tr>
+                                    <td>8-21</td>
+                                    <td>26-30°C</td>
+                                    <td>0.8-1.0 m³/h/kg</td>
+                                </tr>
+                                <tr>
+                                    <td>22-35</td>
+                                    <td>22-26°C</td>
+                                    <td>1.1-1.2 m³/h/kg</td>
+                                </tr>
+                                <tr>
+                                    <td>36-47</td>
+                                    <td>18-22°C</td>
+                                    <td>1.3 m³/h/kg</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CALCULATEUR DE RENTABILITÉ (ROI) -->
+            <div class="card roi">
+                <div class="card-title">
+                    <span>💰 Calculateur de Rentabilité</span>
+                    <span class="icon">📊</span>
+                </div>
+                
+                <div class="roi-inputs">
+                    <div class="input-group">
+                        <label for="mortalityReduction">Réduction mortalité (%)</label>
+                        <input type="number" id="mortalityReduction" min="0" max="50" step="1" value="15">
+                    </div>
+                    <div class="input-group">
+                        <label for="weightGain">Gain poids final (%)</label>
+                        <input type="number" id="weightGain" min="0" max="20" step="0.5" value="5">
+                    </div>
+                    <div class="input-group">
+                        <label for="fanCost">Coût ventilateur (<span id="currency-symbol4">€</span>)</label>
+                        <input type="number" id="fanCost" min="100" max="5000" step="100" value="850">
+                    </div>
+                    <div class="input-group">
+                        <label for="investmentBudget">Budget investissement (<span id="currency-symbol5">€</span>)</label>
+                        <input type="number" id="investmentBudget" min="1000" max="1000000" step="1000" value="25000">
+                    </div>
+                </div>
+                
+                <button class="btn btn-success" onclick="calculateROI()" style="width: 100%; margin-bottom: 15px;">
+                    🧮 Calculer ROI
+                </button>
+                
+                <div class="roi-result" id="roi-result">
+                    <h3 style="color: var(--primary); margin-bottom: 15px;">📈 Résultats ROI</h3>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                        <div class="kpi">
+                            <div class="kpi-value" id="roi-investment">25,000 €</div>
+                            <div class="kpi-label">Investissement total</div>
+                        </div>
+                        <div class="kpi">
+                            <div class="kpi-value" id="roi-annual-savings">18,000 €</div>
+                            <div class="kpi-label">Économies annuelles</div>
+                        </div>
+                        <div class="kpi">
+                            <div class="kpi-value" id="roi-payback">18 mois</div>
+                            <div class="kpi-label">Retour investissement</div>
+                        </div>
+                        <div class="kpi">
+                            <div class="kpi-value" id="roi-percentage">360 %</div>
+                            <div class="kpi-label">ROI 5 ans</div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <h4 style="color: var(--primary); margin-bottom: 10px;">📋 Détails investissement</h4>
+                        <div id="roi-details">
+                            <div style="font-size: 0.9rem;">
+                                • Ventilateurs: 14 unités<br>
+                                • Pad-cooling: Oui (THI > 80)<br>
+                                • Groupe électrogène: Inclus<br>
+                                • Installation: Professionnelle<br>
+                                <strong>✅ INVESTISSEMENT TRÈS RENTABLE</strong>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="roi-chart">
+                        <canvas id="roiChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- BASE DE CONNAISSANCES -->
+            <div class="card knowledge">
+                <div class="card-title">
+                    <span>📚 Base de Connaissances</span>
+                    <span class="icon">🔍</span>
+                </div>
+                
+                <div class="knowledge-search">
+                    <input type="text" class="search-input" id="knowledge-search" placeholder="Rechercher..." onkeyup="searchKnowledge()">
+                </div>
+                
+                <div class="knowledge-categories">
+                    <button class="category-btn active" onclick="filterKnowledge('all')">Tout</button>
+                    <button class="category-btn" onclick="filterKnowledge('thi')">THI & Stress thermique</button>
+                    <button class="category-btn" onclick="filterKnowledge('ventilation')">Ventilation</button>
+                    <button class="category-btn" onclick="filterKnowledge('equipment')">Équipements</button>
+                    <button class="category-btn" onclick="filterKnowledge('management')">Gestion</button>
+                </div>
+                
+                <div class="knowledge-content" id="knowledge-content">
+                    <!-- Contenu de la base de connaissances sera chargé ici -->
+                </div>
+            </div>
+            
+            <!-- RAPPORT & PARTAGE -->
+            <div class="card report">
+                <div class="card-title">
+                    <span>📋 Rapport & Partage</span>
+                    <span class="icon">📤</span>
+                </div>
+                
+                <div class="report-actions">
+                    <button class="btn btn-primary" onclick="generatePDF()">
+                        📄 Générer PDF
+                    </button>
+                    <button class="btn btn-success" onclick="showEmailForm()">
+                        📧 Partager rapport
+                    </button>
+                    <button class="btn btn-warning" onclick="printReport()">
+                        🖨️ Imprimer
+                    </button>
+                </div>
+                
+                <div class="email-form" id="email-form">
+                    <h3 style="color: var(--primary); margin-bottom: 15px;">📧 Envoyer le rapport</h3>
+                    <input type="email" class="email-input" id="email-to" placeholder="Adresse email du destinataire">
+                    <input type="text" class="email-input" id="email-subject" placeholder="Sujet" value="Rapport Ventilation Avicole - VentiSmart Pro">
+                    <textarea class="email-input" id="email-body" rows="4" placeholder="Message..."></textarea>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-success" onclick="sendEmail()">Envoyer</button>
+                        <button class="btn" onclick="hideEmailForm()">Annuler</button>
+                    </div>
+                </div>
+                
+                <div id="report-preview" style="margin-top: 20px; padding: 20px; background: #f8f9fa; border-radius: 8px;">
+                    <h3 style="color: var(--primary); margin-bottom: 15px;">📋 Aperçu du Rapport</h3>
+                    <div id="report-content">
+                        <!-- Rapport généré dynamiquement -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL FOURNISSEURS ALGÉRIE -->
+    <div class="modal" id="suppliers-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">🏭 Fournisseurs Algérie</h2>
+                <button class="close-modal" onclick="closeSuppliersModal()">&times;</button>
+            </div>
+            <div id="suppliers-content">
+                <!-- Contenu des fournisseurs -->
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER AVEC SIGNATURE -->
+    <div class="footer-container">
+        <div class="signature-container">
+            <div class="signature-name">M.Sc Adlane Belouam</div>
+            <div class="signature-title">Directeur recherche et développement</div>
+            <div class="signature-company">Inoiatech Biocybernétiques – Algérie</div>
+            <div class="signature-contact">+213 559 609 101 | contact@inoiatech.dz</div>
+            <div class="copyright">
+                © 2024 - VentiSmart Pro v4.0 - Calculateur Expert de Ventilation Avicole<br>
+                Données réalistes pour le marché algérien • Tous droits réservés
+            </div>
+        </div>
+    </div>
+
+    <script>
+        
+        let LAST_INPUTS = null;
+        let LAST_RESULTS = null;
+// ============================================================================
+        // VentiSmart Pro v4.0 - Version Finale
+        // Calculateur Expert de Ventilation Avicole - Données réalistes marché algérien
+        // ============================================================================
+
+        // BASE DE DONNÉES ALGÉRIE
+        const AlgeriaDB = {
+            exchangeRate: 145,
+            currency: 'EUR',
+            
+            fanPrices: {
+                small: { capacity: 15000, price_eur: 150, price_dzd: 22000 },
+                medium: { capacity: 22000, price_eur: 650, price_dzd: 94500 },
+                large: { capacity: 42000, price_eur: 850, price_dzd: 123500 }
+            },
+            
+            suppliers: [
+                { name: 'ELVATEC Alger', type: 'Importateur équipements', specialty: 'Ventilateurs européens', contact: 'N/A' },
+                { name: 'ORAC', type: 'Office Régional Avicole', specialty: 'Normes et fournitures', contact: 'DSA locales' },
+                { name: 'Agro-Algérie', type: 'Distributeur', specialty: 'Équipements avicoles', contact: 'N/A' },
+                { name: 'Importateurs Constantine', type: 'Importateurs', specialty: 'Équipements Chinois', contact: 'N/A' }
+            ],
+            
+            norms: {
+                density_max: 35,
+                temperature_range: '18-28°C',
+                ventilation_min: 0.8,
+                thi_critical: 75,
+                thi_danger: 80,
+                padcooling_threshold: 80
+            }
+        };
+
+        // BASE DE CONNAISSANCES - Version adaptée
+        const KnowledgeBase = {
+            thiGuidelines: {
+                optimal: { 
+                    range: [60, 70], 
+                    color: "success",
+                    actions: ["Ventilation normale", "Surveillance standard"],
+                    description: "Conditions optimales pour la croissance et le bien-être des volailles."
+                },
+                caution: { 
+                    range: [71, 75], 
+                    color: "warning",
+                    actions: ["Augmenter ventilation", "Vérifier disponibilité eau"],
+                    description: "Les volailles commencent à montrer des signes d'inconfort thermique."
+                },
+                stress: { 
+                    range: [76, 80], 
+                    color: "warning",
+                    actions: ["Ventilation maximale", "Brumisation 5min/heure"],
+                    description: "Stress thermique modéré - réduction de la prise alimentaire."
+                },
+                danger: { 
+                    range: [81, 85], 
+                    color: "danger",
+                    actions: ["Urgence: refroidissement actif", "Réduire densité si possible"],
+                    description: "Stress thermique sévère - risque de mortalité accru."
+                },
+                critical: { 
+                    range: [86, 100], 
+                    color: "danger",
+                    actions: ["Évacuation possible", "Appel vétérinaire immédiat"],
+                    description: "Conditions critiques - mortalité élevée attendue."
+                }
+            },
+
+            ageSpecificRecommendations: [
+                {
+                    ageRange: "1-7 jours",
+                    temperature: "32-34°C",
+                    ventilation: "0.5 m³/h/kg",
+                    humidity: "60-70%",
+                    tips: ["Chauffage nécessaire", "Éviter les courants d'air"]
+                },
+                {
+                    ageRange: "8-21 jours",
+                    temperature: "26-30°C",
+                    ventilation: "0.8-1.0 m³/h/kg",
+                    humidity: "50-60%",
+                    tips: ["Réduction progressive température", "Augmentation ventilation"]
+                },
+                {
+                    ageRange: "22-35 jours",
+                    temperature: "22-26°C",
+                    ventilation: "1.1-1.2 m³/h/kg",
+                    humidity: "40-50%",
+                    tips: ["Maintenir vitesse d'air 1.5-2 m/s", "Surveiller THI"]
+                },
+                {
+                    ageRange: "36-47 jours",
+                    temperature: "18-22°C",
+                    ventilation: "1.3 m³/h/kg",
+                    humidity: "40-50%",
+                    tips: ["Ventilation maximale si nécessaire", "Prévenir stress thermique"]
+                }
+            ],
+
+            equipmentDatabase: [
+                {
+                    type: "Ventilateur axial",
+                    capacity: "30,000-50,000 m³/h",
+                    power: "1.5-3 kW",
+                    efficiency: "85-92%",
+                    maintenance: "Nettoyage mensuel, graissage trimestriel"
+                },
+                {
+                    type: "Ventilateur centrifuge",
+                    capacity: "10,000-30,000 m³/h",
+                    power: "0.75-2.2 kW",
+                    efficiency: "75-85%",
+                    maintenance: "Nettoyage bimensuel, vérification courroies"
+                },
+                {
+                    type: "Système de brumisation",
+                    capacity: "10-50 L/h",
+                    power: "0.5-1.5 kW",
+                    efficiency: "90-95%",
+                    maintenance: "Nettoyage hebdomadaire, remplacement filtres mensuel"
+                },
+                {
+                    type: "Contrôleur automatique",
+                    capacity: "Gestion multi-zone",
+                    power: "0.1 kW",
+                    efficiency: "95-98%",
+                    maintenance: "Calibration semestrielle, mise à jour logiciel"
+                }
+            ],
+
+            bestPractices: [
+                {
+                    title: "Surveillance THI",
+                    description: "Vérifier l'indice THI toutes les 2 heures pendant les périodes chaudes.",
+                    impact: "Réduction mortalité jusqu'à 40%"
+                },
+                {
+                    title: "Entretien préventif",
+                    description: "Nettoyer les ventilateurs mensuellement et vérifier les courroies trimestriellement.",
+                    impact: "Augmentation durée de vie équipement 30%"
+                },
+                {
+                    title: "Calibration capteurs",
+                    description: "Calibrer les capteurs de température et humidité chaque semestre.",
+                    impact: "Précision mesures améliorée de 15%"
+                },
+                {
+                    title: "Plan d'urgence",
+                    description: "Avoir un plan d'urgence testé et du personnel formé.",
+                    impact: "Réduction pertes lors incidents 60%"
+                }
+            ]
+        };
+
+        // ÉTAT DE L'APPLICATION
+        const AppState = {
+            currentData: null,
+            currentScenario: null,
+            scenarios: [],
+            currency: 'EUR',
+            exchangeRate: 145,
+            knowledgeFilter: 'all'
+        };
+
+        // INITIALISATION
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('✅ VentiSmart Pro v4.0 - Version Finale');
+            
+            setupEventListeners();
+            loadKnowledgeBase();
+            calculateVentilation();
+            updateTimeDisplay();
+            loadScenarios();
+            initializeROIChart();
+        });
+
+        // CONFIGURATION DES ÉCOUTEURS
+        function setupEventListeners() {
+            const inputs = ['surface', 'density', 'externalTemp', 'humidity', 'age', 'targetWeight'];
+            inputs.forEach(id => {
+                document.getElementById(id).addEventListener('change', calculateVentilation);
+            });
+            
+            document.querySelectorAll('.ventilator-input input').forEach(input => {
+                input.addEventListener('change', calculateVentilation);
+            });
+            
+            const roiInputs = ['electricityCost', 'fanPower', 'chickenPrice', 'fanCost', 'operationHours', 'mortalityReduction', 'weightGain'];
+            roiInputs.forEach(id => {
+                document.getElementById(id).addEventListener('change', calculateROI);
+            });
+        }
+
+        // FONCTION PRINCIPALE DE CALCUL
+        function calculateVentilation() {
+            showLoading(true);
+            
+            try {
+                const inputs = getInputs();
+                
+                LAST_INPUTS = inputs;
+const results = performCalculations(inputs);
+                
+                
+                LAST_RESULTS = results;
+updateInterface(results);
+                updateFansTable(inputs.ventilators);
+                calculateROI();
+                generateReportPreview(results);
+                
+                AppState.currentData = { inputs, results };
+                
+                showLoading(false);
+            } catch (error) {
+                console.error('Erreur:', error);
+                showLoading(false);
+                alert('Erreur dans les calculs. Vérifiez les valeurs.');
+            }
+        }
+
+        function getInputs() {
+            return {
+                surface: parseFloat(document.getElementById('surface').value) || 1000,
+                density: parseFloat(document.getElementById('density').value) || 15,
+                temp: parseFloat(document.getElementById('externalTemp').value) || 35,
+                humidity: parseFloat(document.getElementById('humidity').value) || 60,
+                age: parseInt(document.getElementById('age').value) || 42,
+                targetWeight: parseFloat(document.getElementById('targetWeight').value) || 3.0,
+                ventilators: getVentilators()
+            };
+        }
+
+        function getVentilators() {
+            const ventilators = [];
+            const inputs = document.querySelectorAll('.ventilator-input');
+            inputs.forEach(input => {
+                const capacity = parseFloat(input.children[0].value) || 0;
+                const count = parseInt(input.children[1].value) || 0;
+                if (capacity > 0 && count > 0) {
+                    ventilators.push({ capacity, count });
+                }
+            });
+            return ventilators;
+        }
+
+        function performCalculations(inputs) {
+            const { surface, density, temp, humidity, age, targetWeight, ventilators } = inputs;
+            
+            // Calculs de base
+            const totalWeight = surface * density;
+            const animalCount = Math.round(totalWeight / targetWeight);
+            const buildingHeight = 3.2;
+            const buildingVolume = surface * buildingHeight;
+            
+            // Coefficient par âge
+            let coefficient = 1.3;
+            if (age <= 7) coefficient = 0.5;
+            else if (age <= 14) coefficient = 0.7;
+            else if (age <= 21) coefficient = 0.85;
+            else if (age <= 28) coefficient = 1.0;
+            else if (age <= 35) coefficient = 1.1;
+            else if (age <= 42) coefficient = 1.2;
+            
+            // Ventilation
+            const minVentilation = totalWeight * coefficient; // m³/h (coefficient en m³/h/kg)
+            const widthEl = document.getElementById('buildingWidth');
+            const heightEl = document.getElementById('buildingHeight');
+            const inputWidth = widthEl ? parseFloat(widthEl.value) : NaN;
+            const inputHeight = heightEl ? parseFloat(heightEl.value) : NaN;
+
+            const buildingWidth = (!isNaN(inputWidth) && inputWidth > 0) ? inputWidth : Math.sqrt(surface);
+            const crossSection = buildingWidth * buildingHeight;
+            const tunnelVentilation = crossSection * 3.0 * 3600;
+            
+            // Capacité ventilateurs
+            let totalCapacity = 0;
+            let totalFans = 0;
+            ventilators.forEach(v => {
+                totalCapacity += v.capacity * v.count;
+                totalFans += v.count;
+            });
+            
+            // THI
+            const thi = temp + 0.36 * temp * (humidity / 100) + 41.2;
+            
+            // Besoins ventilateurs
+            const baseFanCapacity = 30000; // m³/h par ventilateur (valeur nominale)
+            const loss = parseFloat(document.getElementById('staticLoss')?.value || '0');
+            const effectiveFactor = Math.max(0.5, 1 - loss); // sécurité: ne pas descendre sous 50%
+            const averageFanCapacity = baseFanCapacity * effectiveFactor; // débit réel estimé
+            const minFansRequired = Math.ceil(minVentilation / averageFanCapacity);
+            const tunnelFansRequired = Math.ceil(tunnelVentilation / averageFanCapacity);
+            const totalFansRequired = Math.max(minFansRequired, tunnelFansRequired);
+            
+            // Configuration réaliste Algérie
+            const realisticConfig = getRealisticConfig(surface);
+            
+            // Statuts
+            const thiStatus = getTHIStatus(thi);
+            const fanDeficit = Math.max(0, totalFansRequired - totalFans);
+            const needsPadCooling = thi > AlgeriaDB.norms.padcooling_threshold;
+            const systemEfficiency = totalCapacity > 0 ? 
+                Math.min(95, Math.round((tunnelVentilation / totalCapacity) * 100)) : 0;
+            
+            return {
+                totalWeight: Math.round(totalWeight),
+                animalCount,
+                buildingVolume: Math.round(buildingVolume),
+                minVentilation: Math.round(minVentilation),
+                tunnelVentilation: Math.round(tunnelVentilation),
+                totalCapacity: Math.round(totalCapacity),
+                thi: thi.toFixed(1),
+                thiStatus,
+                minFansRequired,
+                tunnelFansRequired,
+                totalFansRequired,
+                fanDeficit,
+                needsPadCooling,
+                systemEfficiency,
+                totalFansAvailable: totalFans,
+                realisticConfig,
+                coefficient
+            };
+        }
+
+        function getRealisticConfig(surface) {
+            if (surface <= 500) return { petits: 3, moyens: 4, grands: 2, secours: 1 };
+            if (surface <= 1000) return { petits: 4, moyens: 6, grands: 4, secours: 2 };
+            if (surface <= 1500) return { petits: 6, moyens: 8, grands: 6, secours: 3 };
+            return { petits: 8, moyens: 10, grands: 8, secours: 4 };
+        }
+
+        function getTHIStatus(thi) {
+            if (thi > AlgeriaDB.norms.thi_danger) return 'danger';
+            if (thi > AlgeriaDB.norms.thi_critical) return 'warning';
+            return 'good';
+        }
+
+        function updateInterface(results) {
+            // KPI
+            document.getElementById('total-weight').textContent = formatNumber(results.totalWeight);
+            document.getElementById('animal-count').textContent = formatNumber(results.animalCount);
+            document.getElementById('building-volume').textContent = formatNumber(results.buildingVolume);
+            document.getElementById('thi-index').textContent = results.thi;
+            
+            // Ventilation
+            document.getElementById('min-vent-value').textContent = formatNumber(results.minVentilation) + ' m³/h';
+            document.getElementById('tunnel-vent-value').textContent = formatNumber(results.tunnelVentilation) + ' m³/h';
+            document.getElementById('total-capacity').textContent = formatNumber(results.totalCapacity) + ' m³/h';
+            
+            // Ventilateurs
+            document.getElementById('min-fans-needed').textContent = results.minFansRequired + ' ventilateurs';
+            document.getElementById('tunnel-fans-needed').textContent = results.tunnelFansRequired + ' ventilateurs';
+            document.getElementById('total-fans-needed').textContent = results.totalFansRequired + ' ventilateurs';
+            
+            // Pad-cooling
+            document.getElementById('padcooling-status').textContent = results.needsPadCooling ? 'OBLIGATOIRE' : 'Non requis';
+            
+            // Alertes
+            updateAlerts(results);
+            
+            // Recommandations
+            updateRecommendations(results);
+            
+            // Durée ventilation
+            updateVentilationDuration(results.thi);
+        }
+
+        function updateAlerts(results) {
+            const thiAlert = document.getElementById('thi-alert');
+            const padcoolingAlert = document.getElementById('padcooling-alert');
+            
+            if (results.thiStatus === 'danger') {
+                thiAlert.innerHTML = `<strong>🚨 STRESS THERMIQUE CRITIQUE:</strong> THI à ${results.thi} - Pad-cooling OBLIGATOIRE`;
+                thiAlert.style.display = 'block';
+                padcoolingAlert.style.display = 'block';
+            } else if (results.thiStatus === 'warning') {
+                thiAlert.innerHTML = `<strong>⚠️ VIGILANCE:</strong> THI à ${results.thi} - Approche du seuil critique`;
+                thiAlert.className = 'alert warning';
+                thiAlert.style.display = 'block';
+                padcoolingAlert.style.display = 'none';
+            } else {
+                thiAlert.innerHTML = `<strong>✅ CONDITIONS OPTIMALES:</strong> THI à ${results.thi}`;
+                thiAlert.className = 'alert success';
+                thiAlert.style.display = 'block';
+                padcoolingAlert.style.display = 'none';
+            }
+        }
+
+        function updateRecommendations(results) {
+            const fanRec = document.getElementById('fan-recommendation');
+            const config = results.realisticConfig;
+            
+            fanRec.innerHTML = `
+                <strong>🌀 CONFIGURATION RÉALISTE:</strong> 
+                ${config.petits + config.moyens + config.grands} ventilateurs 
+                (${config.petits}p + ${config.moyens}m + ${config.grands}g)
+            `;
+        }
+
+        function updateVentilationDuration(thi) {
+            let duration = 24;
+            let text = '24h/24';
+            
+            if (thi > 80) {
+                duration = 24;
+                text = '24h/24 (URGENCE - Pad-cooling ON)';
+            } else if (thi > 75) {
+                duration = 24;
+                text = '24h/24 (Vigilance)';
+            } else if (thi > 70) {
+                duration = 18;
+                text = '18h/24';
+            } else if (thi > 65) {
+                duration = 12;
+                text = '12h/24';
+            } else {
+                duration = 8;
+                text = '8h/24';
+            }
+            
+            document.getElementById('ventilation-time').textContent = text;
+            document.getElementById('time-slider').value = duration;
+        }
+
+        function updateTimeDisplay() {
+            const value = document.getElementById('time-slider').value;
+            const timeValue = document.getElementById('ventilation-time');
+            
+            if (value == 24) {
+                timeValue.textContent = '24h/24';
+            } else {
+                timeValue.textContent = `${value}h/24`;
+            }
+        }
+
+        function updateFansTable(ventilators) {
+            const tableBody = document.getElementById('fans-table');
+            tableBody.innerHTML = '';
+            
+            ventilators.forEach((fan, index) => {
+                const total = fan.capacity * fan.count;
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${formatNumber(fan.capacity)} m³/h</td>
+                    <td>${fan.count}</td>
+                    <td>${formatNumber(total)} m³/h</td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // CALCUL ROI
+        function calculateROI() {
+            if (!AppState.currentData) return;
+            
+            const inputs = AppState.currentData.inputs;
+            const results = AppState.currentData.results;
+            
+            // Paramètres financiers
+            const fanCost = parseFloat(document.getElementById('fanCost').value) || 850;
+            const electricityCost = parseFloat(document.getElementById('electricityCost').value) || 0.15;
+            const fanPower = parseFloat(document.getElementById('fanPower').value) || 1.1;
+            const operationHours = parseFloat(document.getElementById('operationHours').value) || 18;
+            const mortalityReduction = parseFloat(document.getElementById('mortalityReduction').value) || 15;
+            const weightGain = parseFloat(document.getElementById('weightGain').value) || 5;
+            const chickenPrice = parseFloat(document.getElementById('chickenPrice').value) || 2.5;
+            
+            // Investissement
+            const config = results.realisticConfig;
+            const totalFans = config.petits + config.moyens + config.grands + config.secours;
+            
+            // Coûts ventilateurs (mix)
+            const smallFansCost = config.petits * AlgeriaDB.fanPrices.small.price_eur;
+            const mediumFansCost = config.moyens * AlgeriaDB.fanPrices.medium.price_eur;
+            const largeFansCost = config.grands * AlgeriaDB.fanPrices.large.price_eur;
+            const spareFansCost = config.secours * AlgeriaDB.fanPrices.medium.price_eur;
+            
+            const equipmentCost = smallFansCost + mediumFansCost + largeFansCost + spareFansCost;
+            
+            // Coûts annexes
+            const installationCost = equipmentCost * 0.15;
+            const controlCost = 2500;
+            const sectorsCost = 800;
+            const wiringCost = 1200;
+            const padCoolingCost = results.needsPadCooling ? 3000 : 0;
+            const generatorCost = 5000;
+            
+            const totalInvestment = equipmentCost + installationCost + controlCost + 
+                                   sectorsCost + wiringCost + padCoolingCost + generatorCost;
+            
+            // Économies
+            const energyCost = totalFans * fanPower * operationHours * 365 * electricityCost;
+            
+            const baseMortality = 8.0;
+            const improvedMortality = 3.0;
+            const mortalityReductionActual = baseMortality - improvedMortality;
+            const animalsSaved = (results.animalCount * mortalityReductionActual / 100);
+            const mortalityValue = animalsSaved * inputs.targetWeight * chickenPrice;
+            
+            const weightGainTotal = results.animalCount * (inputs.targetWeight * (weightGain / 100));
+            const weightGainValue = weightGainTotal * chickenPrice;
+            
+            const medicationReduction = results.animalCount * 0.15;
+            
+            const annualSavings = mortalityValue + weightGainValue + medicationReduction - energyCost;
+            
+            // ROI
+            const paybackMonths = totalInvestment > 0 ? (totalInvestment / (annualSavings / 12)) : 0;
+            const roi5Years = totalInvestment > 0 ? ((annualSavings * 5) / totalInvestment) * 100 : 0;
+            
+            // Mise à jour interface
+            updateROIInterface({
+                totalInvestment,
+                annualSavings,
+                paybackMonths,
+                roi5Years,
+                equipmentCost,
+                installationCost,
+                padCoolingCost,
+                generatorCost,
+                config,
+                needsPadCooling: results.needsPadCooling
+            });
+        }
+
+        function updateROIInterface(data) {
+            const formatMoney = (amount) => {
+                if (AppState.currency === 'DZD') {
+                    return Math.round(amount * AppState.exchangeRate).toLocaleString('fr-DZ') + ' DA';
+                }
+                return amount.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
+            };
+            
+            document.getElementById('roi-investment').textContent = formatMoney(data.totalInvestment);
+            document.getElementById('roi-annual-savings').textContent = formatMoney(data.annualSavings);
+            document.getElementById('roi-payback').textContent = `${data.paybackMonths.toFixed(1)} mois`;
+            document.getElementById('roi-percentage').textContent = `${data.roi5Years.toFixed(1)}%`;
+            
+            const details = document.getElementById('roi-details');
+            details.innerHTML = `
+                <div style="font-size: 0.9rem;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                        <div><strong>Ventilateurs:</strong> ${data.config.petits + data.config.moyens + data.config.grands}</div>
+                        <div><strong>Coût équipement:</strong> ${formatMoney(data.equipmentCost)}</div>
+                        <div><strong>Installation:</strong> ${formatMoney(data.installationCost)}</div>
+                        ${data.needsPadCooling ? `<div><strong>Pad-cooling:</strong> ${formatMoney(data.padCoolingCost)}</div>` : ''}
+                        <div><strong>Groupe électrogène:</strong> ${formatMoney(data.generatorCost)}</div>
+                    </div>
+                    <div style="padding: 10px; background: ${data.paybackMonths <= 24 ? '#d4edda' : '#f8d7da'}; border-radius: 5px;">
+                        <strong>${data.paybackMonths <= 24 ? '✅ INVESTISSEMENT RECOMMANDÉ' : '⚠️ INVESTISSEMENT À ÉTUDIER'}</strong><br>
+                        Retour sur investissement: ${data.paybackMonths.toFixed(1)} mois
+                    </div>
+                </div>
+            `;
+        }
+
+        // GESTION DEVISES
+        function setCurrency(currency) {
+            AppState.currency = currency;
+            const symbol = currency === 'DZD' ? 'DA' : '€';
+            
+            document.querySelectorAll('#currency-symbol, #currency-symbol2, #currency-symbol3, #currency-symbol4, #currency-symbol5').forEach(el => {
+                el.textContent = symbol;
+            });
+            
+            document.querySelectorAll('.currency-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.includes(currency === 'DZD' ? 'DZD' : 'EUR')) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            if (AppState.currentData) {
+                calculateROI();
+            }
+        }
+
+        // BASE DE CONNAISSANCES - VERSION COMPLÈTE CORRIGÉE
+        function loadKnowledgeBase() {
+            const content = document.getElementById('knowledge-content');
+            
+            // Contenu complet de la base de connaissances
+            let html = '';
+            
+            // 1. THI & Stress thermique
+            html += `
+                <div class="knowledge-item" data-category="thi">
+                    <h4>🌡️ Seuils THI (Temperature-Humidity Index)</h4>
+                    <p>L'indice THI combine température et humidité pour évaluer le stress thermique.</p>
+                    <div style="margin-top: 10px; padding: 10px; background: #f8f9fa; border-radius: 5px;">
+                        <strong>OPTIMAL:</strong> THI 60-70 - Conditions optimales pour la croissance et le bien-être des volailles.<br>
+                        <strong>CAUTION:</strong> THI 71-75 - Les volailles commencent à montrer des signes d'inconfort thermique.<br>
+                        <strong>STRESS:</strong> THI 76-80 - Stress thermique modéré - réduction de la prise alimentaire.<br>
+                        <strong>DANGER:</strong> THI 81-85 - Stress thermique sévère - risque de mortalité accru.<br>
+                        <strong>CRITICAL:</strong> THI 86-100 - Conditions critiques - mortalité élevée attendue.
+                    </div>
+                    <p style="margin-top: 10px;"><strong>Formule THI:</strong> Température + 0.36 × Température × (Humidité/100) + 41.2</p>
+                </div>
+            `;
+            
+            // 2. Ventilation
+            html += `
+                <div class="knowledge-item" data-category="ventilation">
+                    <h4>🌀 Principes de Ventilation Avicole</h4>
+                    <p><strong>Ventilation Minimum:</strong> Assure le renouvellement d'air et l'élimination des gaz nocifs.</p>
+                    <p><strong>Ventilation Tunnel:</strong> Crée un flux d'air rapide pour refroidir par convection (2.5-3.0 m/s).</p>
+                    <p><strong>Calcul des besoins:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 5px;">
+                        <li>Ventilation minimum = Poids total (kg) × Coefficient âge × 1000</li>
+                        <li>Ventilation tunnel = Section transversale (m²) × 3.0 m/s × 3600</li>
+                        <li>Section transversale = Largeur bâtiment × Hauteur</li>
+                    </ul>
+                </div>
+            `;
+            
+            // 3. Recommandations par Âge
+            html += `
+                <div class="knowledge-item" data-category="management">
+                    <h4>📋 Recommandations par Âge - Algérie</h4>
+                    <table style="width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem;">
+                        <tr style="background: #f8f9fa;">
+                            <th style="padding: 8px; border: 1px solid #ddd;">Âge (jours)</th>
+                            <th style="padding: 8px; border: 1px solid #ddd;">Température cible</th>
+                            <th style="padding: 8px; border: 1px solid #ddd;">Ventilation</th>
+                            <th style="padding: 8px; border: 1px solid #ddd;">Humidité</th>
+                        </tr>
+                        <tr>
+                            <td style="padding: 8px; border: 1px solid #ddd;">1-7</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">32-34°C</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">0.5 m³/h/kg</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">60-70%</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 8px; border: 1px solid #ddd;">8-21</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">26-30°C</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">0.8-1.0 m³/h/kg</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">50-60%</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 8px; border: 1px solid #ddd;">22-35</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">22-26°C</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">1.1-1.2 m³/h/kg</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">40-50%</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 8px; border: 1px solid #ddd;">36-47</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">18-22°C</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">1.3 m³/h/kg</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">40-50%</td>
+                        </tr>
+                    </table>
+                </div>
+            `;
+            
+            // 4. Équipements Algérie
+            html += `
+                <div class="knowledge-item" data-category="equipment">
+                    <h4>⚙️ Équipements Recommandés - Marché Algérien</h4>
+                    <p><strong>Configuration réaliste pour 1000 m²:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 5px;">
+                        <li><strong>Ventilateurs petits:</strong> 4 unités (15,000 m³/h) - 150 € / 22,000 DA</li>
+                        <li><strong>Ventilateurs moyens:</strong> 6 unités (22,000 m³/h) - 650 € / 94,500 DA</li>
+                        <li><strong>Ventilateurs grands:</strong> 4 unités (42,000 m³/h) - 850 € / 123,500 DA</li>
+                        <li><strong>Pad-cooling:</strong> Obligatoire si THI > 80</li>
+                        <li><strong>Groupe électrogène:</strong> Obligatoire en Algérie</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Fournisseurs locaux:</strong> ELVATEC Alger, ORAC, Agro-Algérie</p>
+                </div>
+            `;
+            
+            // 5. Gestion
+            html += `
+                <div class="knowledge-item" data-category="management">
+                    <h4>📊 Meilleures Pratiques de Gestion</h4>
+                    <p><strong>Surveillance THI:</strong> Vérifier toutes les 2 heures pendant les périodes chaudes.</p>
+                    <p><strong>Entretien préventif:</strong> Nettoyer les ventilateurs mensuellement.</p>
+                    <p><strong>Calibration:</strong> Capteurs de température/humidité chaque semestre.</p>
+                    <p><strong>Plan d'urgence:</strong> Tester régulièrement les systèmes de secours.</p>
+                    <p><strong>Documentation:</strong> Tenir un registre des températures et interventions.</p>
+                </div>
+            `;
+            
+            // 6. Urgences
+            html += `
+                <div class="knowledge-item" data-category="management">
+                    <h4>🚨 Protocoles d'Urgence - Conditions Algériennes</h4>
+                    <p><strong>Vague de chaleur (THI > 85):</strong></p>
+                    <ol style="margin-left: 20px; margin-top: 5px;">
+                        <li>Activer tous les ventilateurs disponibles</li>
+                        <li>Démarrer le pad-cooling en continu</li>
+                        <li>Réduire la densité si possible</li>
+                        <li>Arrêter l'alimentation pendant les heures chaudes</li>
+                        <li>Augmenter la fréquence de surveillance</li>
+                    </ol>
+                    <p style="margin-top: 10px;"><strong>Panne électrique:</strong></p>
+                    <ol style="margin-left: 20px; margin-top: 5px;">
+                        <li>Démarrer immédiatement le groupe électrogène</li>
+                        <li>Ouvrir toutes les ouvertures manuelles</li>
+                        <li>Utiliser des ventilateurs portables si disponibles</li>
+                        <li>Contacter la compagnie électrique</li>
+                        <li>Préparer l'évacuation si la panne dure > 1 heure</li>
+                    </ol>
+                </div>
+            `;
+            
+            // 7. Investissement et ROI
+            html += `
+                <div class="knowledge-item" data-category="management">
+                    <h4>💰 Analyse d'Investissement - Algérie</h4>
+                    <p><strong>Investissement type pour 1000 m²:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 5px;">
+                        <li><strong>Équipements:</strong> 25,000 - 30,000 € (3.6M - 4.4M DA)</li>
+                        <li><strong>Installation:</strong> 15-20% du coût équipement</li>
+                        <li><strong>Maintenance annuelle:</strong> 2-3% de l'investissement</li>
+                        <li><strong>Économies typiques:</strong> 15-25% réduction mortalité</li>
+                        <li><strong>Retour investissement:</strong> 1.5 - 2.5 ans</li>
+                        <li><strong>ROI 5 ans:</strong> 200-400%</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Facteurs clés de succès:</strong> Maintenance régulière, formation du personnel, système de secours fiable.</p>
+                </div>
+            `;
+            
+            content.innerHTML = html;
+        }
+
+        function searchKnowledge() {
+            const term = document.getElementById('knowledge-search').value.toLowerCase();
+            const items = document.querySelectorAll('.knowledge-item');
+            
+            items.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                item.style.display = text.includes(term) ? 'block' : 'none';
+            });
+        }
+
+        function filterKnowledge(category) {
+            AppState.knowledgeFilter = category;
+            
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Trouver le bouton cliqué
+            event.target.classList.add('active');
+            
+            const items = document.querySelectorAll('.knowledge-item');
+            
+            items.forEach(item => {
+                if (category === 'all') {
+                    item.style.display = 'block';
+                } else {
+                    const itemCategory = item.getAttribute('data-category');
+                    item.style.display = itemCategory === category ? 'block' : 'none';
+                }
+            });
+        }
+
+        // GESTION DES SCÉNARIOS
+        function saveScenario() {
+            const inputs = getInputs();
+            const name = prompt("Nom du scénario:", `Scénario ${new Date().toLocaleDateString()}`);
+            
+            if (!name) return;
+            
+            const scenario = {
+                id: Date.now(),
+                name: name,
+                date: new Date().toISOString(),
+                inputs: inputs,
+                results: AppState.currentData?.results,
+                roiData: AppState.roiData
+            };
+            
+            AppState.scenarios.push(scenario);
+            AppState.currentScenario = scenario;
+            
+            saveToLocalStorage();
+            loadScenarios();
+            
+            alert(`Scénario "${name}" sauvegardé !`);
+        }
+
+        function loadScenarios() {
+            const saved = localStorage.getItem('ventilationScenarios');
+            if (saved) {
+                try {
+                    AppState.scenarios = JSON.parse(saved);
+                } catch (e) {
+                    AppState.scenarios = [];
+                }
+            }
+            
+            const list = document.getElementById('scenarios-list');
+            list.innerHTML = '';
+            
+            AppState.scenarios.forEach(scenario => {
+                const item = document.createElement('div');
+                item.className = 'scenario-item';
+                if (AppState.currentScenario && AppState.currentScenario.id === scenario.id) {
+                    item.classList.add('active');
+                }
+                
+                item.innerHTML = `
+                    <div>
+                        <strong>${scenario.name}</strong>
+                        <div class="scenario-date">${new Date(scenario.date).toLocaleDateString()}</div>
+                    </div>
+                    <button onclick="event.stopPropagation(); loadScenario(${scenario.id})" style="background:none; border:none; color:inherit; cursor:pointer;">↻</button>
+                `;
+                
+                item.addEventListener('click', (e) => {
+                    if (!e.target.tagName === 'BUTTON') {
+                        loadScenario(scenario.id);
+                    }
+                });
+                list.appendChild(item);
+            });
+        }
+
+        function loadScenario(id) {
+            const scenario = AppState.scenarios.find(s => s.id === id);
+            if (!scenario) return;
+            
+            AppState.currentScenario = scenario;
+            
+            const inputs = scenario.inputs;
+            document.getElementById('surface').value = inputs.surface;
+            document.getElementById('density').value = inputs.density;
+            document.getElementById('externalTemp').value = inputs.temp;
+            document.getElementById('humidity').value = inputs.humidity;
+            document.getElementById('age').value = inputs.age;
+            document.getElementById('targetWeight').value = inputs.targetWeight;
+            
+            const container = document.getElementById('ventilators-container');
+            container.innerHTML = '';
+            
+            inputs.ventilators.forEach(fan => {
+                const newInput = document.createElement('div');
+                newInput.className = 'ventilator-input';
+                newInput.innerHTML = `
+                    <input type="number" placeholder="Capacité (m³/h)" value="${fan.capacity}">
+                    <input type="number" placeholder="Nombre" value="${fan.count}" min="1">
+                `;
+                container.appendChild(newInput);
+                
+                newInput.querySelectorAll('input').forEach(input => {
+                    input.addEventListener('change', calculateVentilation);
+                });
+            });
+            
+            if (scenario.results) {
+                updateInterface(scenario.results);
+            } else {
+                calculateVentilation();
+            }
+            
+            loadScenarios();
+        }
+
+        function saveToLocalStorage() {
+            localStorage.setItem('ventilationScenarios', JSON.stringify(AppState.scenarios));
+        }
+
+        // FONCTIONS UTILITAIRES
+        function formatNumber(num) {
+            return num.toLocaleString('fr-FR');
+        }
+
+        function showLoading(show) {
+            document.getElementById('loading').style.display = show ? 'block' : 'none';
+        }
+
+        function addVentilator() {
+            const container = document.getElementById('ventilators-container');
+            const newInput = document.createElement('div');
+            newInput.className = 'ventilator-input';
+            newInput.innerHTML = `
+                <input type="number" placeholder="Capacité (m³/h)" value="35000">
+                <input type="number" placeholder="Nombre" value="1" min="1">
+            `;
+            container.appendChild(newInput);
+            
+            newInput.querySelectorAll('input').forEach(input => {
+                input.addEventListener('change', calculateVentilation);
+            });
+            
+            calculateVentilation();
+        }
+
+        function loadAlgeriaConfig() {
+            document.getElementById('surface').value = 1000;
+            document.getElementById('density').value = 15;
+            document.getElementById('externalTemp').value = 35;
+            document.getElementById('humidity').value = 60;
+            document.getElementById('age').value = 42;
+            
+            const container = document.getElementById('ventilators-container');
+            container.innerHTML = `
+                <div class="ventilator-input">
+                    <input type="number" placeholder="Capacité (m³/h)" value="15000">
+                    <input type="number" placeholder="Nombre" value="4" min="1">
+                </div>
+                <div class="ventilator-input">
+                    <input type="number" placeholder="Capacité (m³/h)" value="22000">
+                    <input type="number" placeholder="Nombre" value="6" min="1">
+                </div>
+                <div class="ventilator-input">
+                    <input type="number" placeholder="Capacité (m³/h)" value="42000">
+                    <input type="number" placeholder="Nombre" value="4" min="1">
+                </div>
+            `;
+            
+            setupEventListeners();
+            calculateVentilation();
+            
+            alert('Configuration type Algérie chargée !');
+        }
+
+        function showAlgeriaSuppliers() {
+            const modal = document.getElementById('suppliers-modal');
+            const content = document.getElementById('suppliers-content');
+            
+            content.innerHTML = `
+                <h3 style="color: var(--primary); margin-bottom: 20px;">🏭 Fournisseurs équipements avicoles Algérie</h3>
+                
+                ${AlgeriaDB.suppliers.map(supplier => `
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                        <h4 style="color: var(--secondary); margin-bottom: 5px;">${supplier.name}</h4>
+                        <p><strong>Type:</strong> ${supplier.type}</p>
+                        <p><strong>Spécialité:</strong> ${supplier.specialty}</p>
+                        <p><strong>Contact:</strong> ${supplier.contact}</p>
+                    </div>
+                `).join('')}
+                
+                <div style="margin-top: 20px; padding: 15px; background: #e8f4fc; border-radius: 8px;">
+                    <h4 style="color: var(--info);">💡 Conseils d'achat</h4>
+                    <ul>
+                        <li>Demander des certificats de conformité</li>
+                        <li>Vérifier la disponibilité des pièces détachées</li>
+                        <li>Négocier un contrat de maintenance</li>
+                        <li>Exiger une garantie minimum 1 an</li>
+                    </ul>
+                </div>
+            `;
+            
+            modal.style.display = 'flex';
+        }
+
+        function closeSuppliersModal() {
+            document.getElementById('suppliers-modal').style.display = 'none';
+        }
+
+        function generateReportPreview(results) {
+            const container = document.getElementById('report-content');
+            
+            container.innerHTML = `
+                <div style="color: #555;">
+                    <p><strong>Scénario:</strong> ${AppState.currentScenario?.name || 'Non sauvegardé'}</p>
+                    <p><strong>Date de génération:</strong> ${new Date().toLocaleString()}</p>
+                    <p><strong>Statut THI:</strong> ${results.thi} <span class="status-badge ${results.thiStatus === 'danger' ? 'status-danger' : 'status-warning'}">${results.thiStatus === 'danger' ? 'STRESS' : 'NORMAL'}</span></p>
+                    <p><strong>Ventilation requise:</strong> ${formatNumber(results.tunnelVentilation)} m³/h</p>
+                    <p><strong>Ventilateurs:</strong> ${results.totalFansRequired} requis</p>
+                    <p><strong>Pad-cooling:</strong> ${results.needsPadCooling ? 'Obligatoire' : 'Non requis'}</p>
+                </div>
+            `;
+        }
+
+        function generatePDF() {
+            showLoading(true);
+            
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            doc.setFontSize(20);
+            doc.setTextColor(26, 82, 118);
+            doc.text('VentiSmart Pro v4.0 - Rapport Expert', 20, 20);
+            doc.setFontSize(12);
+            doc.setTextColor(102, 102, 102);
+            doc.text('Calculateur de ventilation avicole - Données marché algérien', 20, 30);
+            doc.text('Généré le: ' + new Date().toLocaleDateString(), 20, 40);
+            
+            let y = 50;
+            
+            if (AppState.currentData) {
+                const inputs = AppState.currentData.inputs;
+                const results = AppState.currentData.results;
+                
+                doc.setFontSize(16);
+                doc.setTextColor(26, 82, 118);
+                doc.text('1. PARAMÈTRES', 20, y);
+                doc.setFontSize(12);
+                doc.setTextColor(0, 0, 0);
+                y += 10;
+                
+                doc.text(`• Surface: ${inputs.surface} m²`, 25, y); y += 8;
+                doc.text(`• Densité: ${inputs.density} kg/m²`, 25, y); y += 8;
+                doc.text(`• Température: ${inputs.temp}°C`, 25, y); y += 8;
+                doc.text(`• Humidité: ${inputs.humidity}%`, 25, y); y += 8;
+                doc.text(`• THI: ${results.thi}`, 25, y); y += 15;
+                
+                doc.setFontSize(16);
+                doc.setTextColor(26, 82, 118);
+                doc.text('2. RÉSULTATS', 20, y);
+                doc.setFontSize(12);
+                doc.setTextColor(0, 0, 0);
+                y += 10;
+                
+                doc.text(`• Poids total: ${formatNumber(results.totalWeight)} kg`, 25, y); y += 8;
+                doc.text(`• Animaux: ${formatNumber(results.animalCount)}`, 25, y); y += 8;
+                doc.text(`• Ventilation requise: ${formatNumber(results.tunnelVentilation)} m³/h`, 25, y); y += 8;
+                doc.text(`• Ventilateurs nécessaires: ${results.totalFansRequired}`, 25, y); y += 8;
+                doc.text(`• Pad-cooling: ${results.needsPadCooling ? 'Obligatoire (THI > 80)' : 'Non requis'}`, 25, y); y += 8;
+                doc.text(`• Configuration: ${results.realisticConfig.petits}p + ${results.realisticConfig.moyens}m + ${results.realisticConfig.grands}g`, 25, y); y += 15;
+                
+                doc.setFontSize(16);
+                doc.setTextColor(26, 82, 118);
+                doc.text('3. INVESTISSEMENT', 20, y);
+                doc.setFontSize(12);
+                doc.setTextColor(0, 0, 0);
+                y += 10;
+                
+                doc.text(`• Investissement total: 25,000-30,000 €`, 25, y); y += 8;
+                doc.text(`• ROI: 1.5-2.5 ans`, 25, y); y += 8;
+                doc.text(`• Fournisseurs: ELVATEC Alger, ORAC, Agro-Algérie`, 25, y); y += 15;
+            }
+            
+            doc.setFontSize(10);
+            doc.setTextColor(136, 136, 136);
+            doc.text('© 2024 VentiSmart Pro v4.0 - Calculateur Expert', 20, 275);
+            doc.text('Développé par Inoiatech Biocybernétiques - Algérie', 20, 280);
+            doc.text('M.Sc Adlane Belouam - +213 559 609 101', 20, 285);
+            
+            doc.save(`VentiSmart_Pro_Rapport_${new Date().toISOString().split('T')[0]}.pdf`);
+            
+            showLoading(false);
+            alert('✅ Rapport PDF généré avec succès !');
+        }
+
+        // GRAPHIQUE ROI
+        let roiChart = null;
+
+        function initializeROIChart() {
+            const ctx = document.getElementById('roiChart').getContext('2d');
+            roiChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Coût Équipement', 'Coût Installation', 'Gain Mortalité', 'Gain Poids', 'Total'],
+                    datasets: [{
+                        label: 'Montants (€)',
+                        data: [0, 0, 0, 0, 0],
+                        backgroundColor: [
+                            '#1a5276',
+                            '#3498db',
+                            '#27ae60',
+                            '#f39c12',
+                            '#9b59b6'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return value.toLocaleString('fr-FR') + '€';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // EMAIL
+        function showEmailForm() {
+            document.getElementById('email-form').classList.add('active');
+            
+            const body = generateEmailBody();
+            document.getElementById('email-body').value = body;
+        }
+
+        function hideEmailForm() {
+            document.getElementById('email-form').classList.remove('active');
+        }
+
+        function sendEmail() {
+            const to = document.getElementById('email-to').value;
+            const subject = document.getElementById('email-subject').value;
+            const body = document.getElementById('email-body').value;
+            
+            if (!to) {
+                alert('Veuillez entrer une adresse email');
+                return;
+            }
+            
+            const mailtoLink = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.location.href = mailtoLink;
+            
+            hideEmailForm();
+        }
+
+        function generateEmailBody() {
+            const inputs = getInputs();
+            const calc = AppState.currentData?.results;
+            
+            let body = "VentiSmart Pro v4.0 - Rapport Expert\n";
+            body += "Calculateur de ventilation avicole - Données marché algérien\n\n";
+            
+            body += "PARAMÈTRES DU SCÉNARIO:\n";
+            body += `• Surface: ${inputs.surface} m²\n`;
+            body += `• Densité: ${inputs.density} kg/m²\n`;
+            body += `• Température: ${inputs.temp}°C\n`;
+            body += `• Humidité: ${inputs.humidity}%\n`;
+            body += `• Âge: ${inputs.age} jours\n\n`;
+            
+            body += "RÉSULTATS VENTILATION:\n";
+            if (calc) {
+                body += `• Poids total: ${formatNumber(calc.totalWeight)} kg\n`;
+                body += `• Ventilation requise: ${formatNumber(calc.tunnelVentilation)} m³/h\n`;
+                body += `• THI: ${calc.thi} (${calc.thiStatus === 'danger' ? 'STRESS THERMIQUE' : 'Normal'})\n`;
+                body += `• Ventilateurs nécessaires: ${calc.totalFansRequired}\n`;
+                body += `• Pad-cooling: ${calc.needsPadCooling ? 'Obligatoire' : 'Non requis'}\n\n`;
+            }
+            
+            body += "RECOMMANDATIONS:\n";
+            body += `• Durée ventilation: ${document.getElementById('ventilation-time').textContent}\n`;
+            body += `• Configuration: 14 ventilateurs (4 petits + 6 moyens + 4 grands)\n`;
+            body += `• Investissement: 25,000-30,000 € (3.6-4.4M DA)\n`;
+            body += `• ROI: 1.5-2.5 ans\n\n`;
+            
+            body += "---\n";
+            body += "Généré par VentiSmart Pro v4.0 - Calculateur Expert\n";
+            body += "M.Sc Adlane Belouam\n";
+            body += "Directeur recherche et développement\n";
+            body += "Inoiatech Biocybernétiques – Algérie\n";
+            body += "+213 559 609 101 | contact@inoiatech.dz";
+            
+            return body;
+        }
+
+        function printReport() {
+            window.print();
+        }
+
+        // EXPORT DES FONCTIONS GLOBALES
+        window.calculateVentilation = calculateVentilation;
+        window.calculateROI = calculateROI;
+        window.addVentilator = addVentilator;
+        window.loadAlgeriaConfig = loadAlgeriaConfig;
+        window.showAlgeriaSuppliers = showAlgeriaSuppliers;
+        window.generatePDF = generatePDF;
+        window.setCurrency = setCurrency;
+        window.updateTimeDisplay = updateTimeDisplay;
+        window.searchKnowledge = searchKnowledge;
+        window.filterKnowledge = filterKnowledge;
+        window.closeSuppliersModal = closeSuppliersModal;
+        window.saveScenario = saveScenario;
+        window.loadScenario = loadScenario;
+        window.showEmailForm = showEmailForm;
+        window.hideEmailForm = hideEmailForm;
+        window.sendEmail = sendEmail;
+        window.printReport = printReport;
+    
+
+        // === Optimisation ventilation (rapprocher les indices de l’idéal) ===
+        function computeAirSpeedMS(tunnelVentilation_m3h, crossSection_m2) {
+            const q_m3s = tunnelVentilation_m3h / 3600;
+            if (!crossSection_m2 || crossSection_m2 <= 0) return 0;
+            return q_m3s / crossSection_m2;
+        }
+
+        function classifyTHI(thi) {
+            if (thi <= 70) return {label:"Confort / idéal", level:"ok"};
+            if (thi <= 75) return {label:"Vigilance", level:"warn"};
+            if (thi <= 80) return {label:"Stress thermique", level:"stress"};
+            return {label:"Danger", level:"danger"};
+        }
+
+        function optimizeVentilation() {
+            // 1) Calculer d’abord avec l’état actuel
+            calculateVentilation();
+
+            // 2) Récupérer données (si disponibles)
+            const inputs = LAST_INPUTS || getInputs();
+            const results = LAST_RESULTS || performCalculations(inputs);
+
+            // 3) THI (même logique que ta base)
+            const temp = inputs.externalTemp;
+            const hum = inputs.humidity;
+            const thi = temp + 0.36 * temp * (hum / 100) + 41.2;
+            const thiClass = classifyTHI(thi);
+
+            // 4) Section tunnel (Fix #2)
+            const surface = inputs.surface;
+            const w = parseFloat(document.getElementById('buildingWidth')?.value || NaN);
+            const h = parseFloat(document.getElementById('buildingHeight')?.value || NaN);
+            const buildingWidth = (!isNaN(w) && w > 0) ? w : Math.sqrt(surface);
+            const buildingHeight = (!isNaN(h) && h > 0) ? h : 3.2;
+            const crossSection = buildingWidth * buildingHeight;
+
+            // 5) Pertes/pression statique (Fix #3)
+            const loss = parseFloat(document.getElementById('staticLoss')?.value || '0');
+            const effectiveFactor = Math.max(0.5, 1 - loss);
+
+            // 6) Définir une cible de vitesse d’air (m/s) pour rapprocher du confort
+            let targetMS = 1.2;
+            if (thiClass.level === "warn") targetMS = 1.8;
+            if (thiClass.level === "stress") targetMS = 2.4;
+            if (thiClass.level === "danger") targetMS = 2.8;
+
+            const targetTunnel_m3h = targetMS * crossSection * 3600;
+
+            
+            // Mettre à jour l’UI semi-auto (si présent)
+            const hint = document.getElementById('targetAirSpeedHint');
+            if (hint) {
+                hint.innerHTML = `<b>${targetMS.toFixed(1)} m/s</b> (selon THI) — Débit cible ≈ <b>${Math.round(targetTunnel_m3h).toLocaleString('fr-FR')}</b> m³/h`;
+            }
+            const recLossSel = document.getElementById('recommendedStaticLoss');
+            if (recLossSel) {
+                // Suggestion simple: si pertes très élevées, viser -15% après maintenance ; sinon garder la sélection actuelle
+                if (loss >= 0.30) recLossSel.value = "0.15";
+                else if (loss >= 0.15) recLossSel.value = "0.15";
+                else recLossSel.value = String(loss);
+            }
+// 7) Si ton modèle a déjà un tunnelVentilation, on l’utilise, sinon on reprend la cible
+            const currentTunnel_m3h = results.tunnelVentilation || targetTunnel_m3h;
+            const currentMS = computeAirSpeedMS(currentTunnel_m3h, crossSection);
+
+            // 8) Construire un plan d’actions (sans modifier automatiquement tes données sensibles)
+            const actions = [];
+
+            actions.push(`<b>THI</b> ≈ <b>${thi.toFixed(1)}</b> → <b>${thiClass.label}</b>`);
+            actions.push(`<b>Vitesse d’air estimée (actuelle)</b> ≈ <b>${currentMS.toFixed(2)} m/s</b>`);
+            actions.push(`<b>Objectif vitesse d’air</b> ≈ <b>${targetMS.toFixed(1)} m/s</b> → <b>Débit tunnel cible</b> ≈ <b>${Math.round(targetTunnel_m3h).toLocaleString('fr-FR')}</b> m³/h`);
+
+            // Leviers pour se rapprocher de l’idéal
+            if (thiClass.level === "ok") {
+                actions.push(`✅ Conditions proches de l’idéal : maintenir <b>entrées d’air</b> propres, vitesse d’air stable et <b>débit minimum</b> adapté à l’âge.`);
+            } else {
+                actions.push(`✅ <b>Priorité #1</b> : augmenter vitesse d’air (ouvrir mode tunnel progressivement, vérifier étanchéité et entrées).`);
+            }
+
+            if (loss >= 0.30) {
+                actions.push(`✅ <b>Priorité #2</b> : pertes élevées (-${Math.round(loss*100)}%). Nettoyage pad/filets/volets + optimisation entrées → gain direct de débit réel (souvent le meilleur ROI).`);
+            } else if (loss >= 0.15) {
+                actions.push(`✅ <b>Priorité #2</b> : viser pertes ≤ 15% (maintenance) pour récupérer du débit réel.`);
+            } else {
+                actions.push(`✅ <b>Priorité #2</b> : pertes faibles — bon point. Garder maintenance régulière.`);
+            }
+
+            if (thiClass.level === "stress" || thiClass.level === "danger" || temp >= 33) {
+                actions.push(`✅ <b>Priorité #3</b> : si disponible, utiliser <b>pad-cooling</b> + vérifier débit d’eau et uniformité. Attention : humidité élevée réduit l’efficacité.`);
+            } else {
+                actions.push(`✅ <b>Priorité #3</b> : pad-cooling non indispensable actuellement ; privilégier vitesse d’air + gestion des entrées.`);
+            }
+
+            if (inputs.density > 20 && (thiClass.level === "stress" || thiClass.level === "danger")) {
+                actions.push(`✅ <b>Priorité #4</b> : densité élevée sous chaleur → réduire densité/anticiper sortie pour rapprocher les indices de l’idéal.`);
+            }
+
+            actions.push(`⚠️ <b>Sécurité</b> : prévoir alarme + groupe électrogène (risque mortel en panne ventilation).`);
+
+            // 9) Affichage panneau
+            const outCard = document.getElementById('optimizationOutput');
+            const outText = document.getElementById('optimizationText');
+            if (outText) {
+                outText.innerHTML = `<ol style="margin:0 0 0 18px;line-height:1.55;">${actions.map(a => `<li>${a}</li>`).join('')}</ol>`;
+            }
+            if (outCard) outCard.style.display = "block";
+        }
+
+
+
+        // === Semi-auto: appliquer réglages suggérés ===
+        function applyOptimization() {
+            // Appliquer seulement les paramètres "sûrs"
+            const recLoss = parseFloat(document.getElementById('recommendedStaticLoss')?.value || '0.15');
+            const lossSel = document.getElementById('staticLoss');
+            if (lossSel) lossSel.value = String(recLoss);
+
+            // Recalculer avec les nouveaux paramètres
+            calculateVentilation();
+
+            // Re-afficher plan d’optimisation mis à jour
+            optimizeVentilation();
+        }
+
+</script>
+<!-- ==========================
+     VENTISMART MODULE SYSTEM
+     (One-paste fix)
+     ========================== -->
+<style>
+/* Tabs bar */
+.module-tabs {
+  display: flex;
+  gap: 10px;
+  margin: 0 auto 20px auto;
+  max-width: 1800px;
+  background: #fff;
+  padding: 10px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+.module-tabs .tab-btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #f1f3f5;
+  color: #555;
+  transition: all .2s ease;
+}
+.module-tabs .tab-btn:hover {
+  background: var(--primary);
+  color: #fff;
+}
+.module-tabs .tab-btn.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* Module containers */
+.vs-module { display: none; }
+.vs-module.active { display: block; }
+
+/* Entrées: centrage confortable (PC) */
+.vs-inputs-wrap {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+/* Loader global (compatible avec ton showLoading) */
+#loading.loading {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9999 !important;
+  display: none;               /* showLoading(true) mettra display:block */
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,.35);
+  padding: 20px;
+}
+#loading.loading .spinner {
+  margin: 0 auto 16px auto;
+}
+#loading.loading .vs-loading-box {
+  background: #fff;
+  border-radius: 14px;
+  padding: 26px 28px;
+  box-shadow: 0 12px 35px rgba(0,0,0,.25);
+  text-align: center;
+}
+</style>
+
+<script>
+(function () {
+  function el(tag, attrs, html) {
+    const n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(k => n.setAttribute(k, attrs[k]));
+    if (html !== undefined) n.innerHTML = html;
+    return n;
+  }
+
+  function safeQuery(sel, root=document) {
+    try { return root.querySelector(sel); } catch(e) { return null; }
+  }
+  function safeQueryAll(sel, root=document) {
+    try { return Array.from(root.querySelectorAll(sel)); } catch(e) { return []; }
+  }
+
+  function activate(id) {
+    safeQueryAll('.module-tabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.module === id));
+    safeQueryAll('.vs-module').forEach(m => m.classList.toggle('active', m.id === id));
+  }
+
+  function buildModules() {
+    // éviter double exécution
+    if (safeQuery('#vs-module-root')) return;
+
+    const header = safeQuery('.header-container');
+    const appContainer = safeQuery('.app-container'); // ton layout actuel
+    if (!header || !appContainer) return;
+
+    const sidebar = safeQuery('.sidebar', appContainer);
+    const mainContent = safeQuery('.main-content', appContainer);
+
+    // Loader: le rendre global (sans casser showLoading)
+    const loading = safeQuery('#loading', appContainer) || safeQuery('#loading');
+    if (loading) {
+      // if loader is inside main-content, restructure it as overlay box
+      loading.classList.add('loading');
+      if (!safeQuery('.vs-loading-box', loading)) {
+        const sp = safeQuery('.spinner', loading);
+        const p = safeQuery('p', loading);
+        const box = el('div', { class: 'vs-loading-box' });
+        if (sp) box.appendChild(sp);
+        if (p) box.appendChild(p);
+        // clear and append box
+        loading.innerHTML = '';
+        loading.appendChild(box);
+      }
+      // move loader to body start for overlay
+      document.body.insertBefore(loading, document.body.firstChild);
+    }
+
+    // Créer barre tabs sous le header
+    if (!safeQuery('#vs-module-tabs')) {
+      const tabs = el('div', { class: 'module-tabs', id: 'vs-module-tabs' });
+      tabs.appendChild(el('button', { class: 'tab-btn active', 'data-module': 'module-inputs', type: 'button' }, '⚙️ Entrées'));
+      tabs.appendChild(el('button', { class: 'tab-btn', 'data-module': 'module-results', type: 'button' }, '📊 Résultats'));
+      tabs.appendChild(el('button', { class: 'tab-btn', 'data-module': 'module-optimization', type: 'button' }, '🎯 Optimisation'));
+      tabs.appendChild(el('button', { class: 'tab-btn', 'data-module': 'module-reports', type: 'button' }, '📄 Rapports'));
+      header.insertAdjacentElement('afterend', tabs);
+
+      safeQueryAll('.module-tabs .tab-btn', tabs).forEach(btn => {
+        btn.addEventListener('click', () => activate(btn.dataset.module));
+      });
+    }
+
+    // Root modules container (remplace visuellement app-container)
+    const root = el('div', { id: 'vs-module-root' });
+
+    // Modules
+    const mInputs = el('div', { class: 'vs-module active', id: 'module-inputs' });
+    const mResults = el('div', { class: 'vs-module', id: 'module-results' });
+    const mOpt = el('div', { class: 'vs-module', id: 'module-optimization' });
+    const mReports = el('div', { class: 'vs-module', id: 'module-reports' });
+
+    // Layout wrappers (on réutilise tes classes pour garder le style)
+    const inputsWrap = el('div', { class: 'app-container', style: 'grid-template-columns: 1fr;' });
+    const resultsWrap = el('div', { class: 'app-container', style: 'grid-template-columns: 1fr;' });
+    const optWrap = el('div', { class: 'app-container', style: 'grid-template-columns: 1fr;' });
+    const reportsWrap = el('div', { class: 'app-container', style: 'grid-template-columns: 1fr;' });
+
+    // Conteneurs de contenu (main-content réutilisé)
+    const inputsCol = el('div', { class: 'vs-inputs-wrap' });
+    const resultsMain = el('div', { class: 'main-content' });
+    const optMain = el('div', { class: 'main-content' });
+    const reportsMain = el('div', { class: 'main-content' });
+
+    // 1) Entrées = sidebar complète
+    if (sidebar) inputsCol.appendChild(sidebar);
+
+    // 2) Résultats = toutes les cards sauf optimizationOutput et report
+    // 3) Optimisation = card#optimizationOutput
+    // 4) Rapports = .card.report
+    let optCard = null;
+    let reportCard = null;
+
+    if (mainContent) {
+      optCard = safeQuery('#optimizationOutput', mainContent) || safeQuery('#optimizationOutput');
+      reportCard = safeQuery('.card.report', mainContent) || safeQuery('.card.report');
+
+      // collect cards in order
+      const cards = safeQueryAll(':scope > .card', mainContent);
+      cards.forEach(c => {
+        if (optCard && c === optCard) return;
+        if (reportCard && c === reportCard) return;
+        resultsMain.appendChild(c);
+      });
+
+      // Move opt & report
+      if (optCard) {
+        // Dans ta version, il est souvent display:none → on laisse le module gérer l'affichage
+        optCard.style.display = 'block';
+        optMain.appendChild(optCard);
+      } else {
+        optMain.appendChild(el('div', { class: 'card' }, '<div class="card-title"><span>🎯 Optimisation</span><span class="icon">🎯</span></div><p>Bloc optimisation introuvable (id="optimizationOutput").</p>'));
+      }
+
+      if (reportCard) {
+        reportsMain.appendChild(reportCard);
+      } else {
+        reportsMain.appendChild(el('div', { class: 'card' }, '<div class="card-title"><span>📄 Rapports</span><span class="icon">📄</span></div><p>Bloc rapport introuvable (class="card report").</p>'));
+      }
+    }
+
+    inputsWrap.appendChild(inputsCol);
+    resultsWrap.appendChild(resultsMain);
+    optWrap.appendChild(optMain);
+    reportsWrap.appendChild(reportsMain);
+
+    mInputs.appendChild(inputsWrap);
+    mResults.appendChild(resultsWrap);
+    mOpt.appendChild(optWrap);
+    mReports.appendChild(reportsWrap);
+
+    root.appendChild(mInputs);
+    root.appendChild(mResults);
+    root.appendChild(mOpt);
+    root.appendChild(mReports);
+
+    // Remplacer l'ancien app-container par root (sans perdre la place)
+    appContainer.parentNode.insertBefore(root, appContainer);
+    appContainer.remove();
+
+    // module par défaut
+    activate('module-inputs');
+  }
+
+  // Lancer après chargement (ne casse pas tes autres DOMContentLoaded)
+  document.addEventListener('DOMContentLoaded', function () {
+    try { buildModules(); } catch(e) { console.error(e); }
+  });
+})();
+</script>
+<!-- ==========================
+     END MODULE SYSTEM
+     ========================== -->
+v.gt
+<!-- ==========================
+     VENTISMART ENHANCEMENTS PACK
+     (ONE-PASTE)
+     - Start on Results with Ideal Scenario
+     - Executive Summary (3 lines + status)
+     - Optimization priorities (visual)
+     - Full report + preview modal + email preview
+     ========================== -->
+<style>
+/* Executive summary card */
+.vs-exec-card {
+  grid-column: span 12;
+  border-top-color: var(--secondary) !important;
+}
+.vs-exec-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: start;
+}
+.vs-exec-lines {
+  color: #333;
+  line-height: 1.45;
+}
+.vs-exec-lines div { margin: 4px 0; }
+.vs-badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: .9rem;
+  white-space: nowrap;
+}
+.vs-badge.ok { background: #d4edda; color: #155724; }
+.vs-badge.warn { background: #fff3cd; color: #856404; }
+.vs-badge.crit { background: #f8d7da; color: #721c24; }
+
+/* Optimization priorities visual */
+.vs-priority-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+@media (max-width: 1000px) { .vs-priority-grid { grid-template-columns: 1fr; } }
+.vs-priority {
+  border-radius: 12px;
+  padding: 14px 14px;
+  background: #f8f9fa;
+  border: 1px solid rgba(0,0,0,0.08);
+}
+.vs-priority .p-title { font-weight: 900; margin-bottom: 6px; }
+.vs-priority .p-sub { color: #555; font-size: .95rem; line-height: 1.35; }
+.vs-priority.p1 { border-left: 5px solid var(--danger); }
+.vs-priority.p2 { border-left: 5px solid var(--warning); }
+.vs-priority.p3 { border-left: 5px solid var(--info); }
+
+/* Report preview modal */
+.vs-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.55);
+  z-index: 10000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.vs-modal .vs-modal-box {
+  background: #fff;
+  width: min(1100px, 95vw);
+  max-height: 85vh;
+  overflow: auto;
+  border-radius: 14px;
+  box-shadow: 0 15px 40px rgba(0,0,0,.35);
+  padding: 18px 18px;
+}
+.vs-modal-header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.vs-modal-title {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--primary);
+}
+.vs-modal-close {
+  border: none;
+  background: #f1f3f5;
+  border-radius: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-weight: 800;
+}
+.vs-modal-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.vs-modal-tab {
+  border: 1px solid rgba(0,0,0,0.12);
+  background: #f8f9fa;
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-weight: 800;
+}
+.vs-modal-tab.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.vs-modal-panel { display: none; }
+.vs-modal-panel.active { display: block; }
+
+.vs-report-block {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 14px;
+  margin: 10px 0;
+}
+.vs-report-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+@media (max-width: 900px) { .vs-report-grid { grid-template-columns: 1fr; } }
+.vs-report-h {
+  font-weight: 900;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+.vs-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  white-space: pre-wrap;
+  background: #0b1020;
+  color: #e8e8e8;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: .92rem;
+  line-height: 1.35;
+}
+</style>
+
+<script>
+(function () {
+  // --- Safe helpers
+  const $ = (sel, root=document) => { try { return root.querySelector(sel); } catch(e){ return null; } };
+  const $$ = (sel, root=document) => { try { return Array.from(root.querySelectorAll(sel)); } catch(e){ return []; } };
+
+  function setActiveModule(moduleId) {
+    // Compatible with the existing module system (tabs have .tab-btn + data-module)
+    $$('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.module === moduleId));
+    $$('.vs-module, .module').forEach(m => m.classList.toggle('active', m.id === moduleId));
+  }
+
+  // --- Ideal scenario (applied once per device, unless user already has scenarios)
+  function applyIdealScenarioIfNeeded() {
+    try {
+      const hasSaved = !!localStorage.getItem('ventilationScenarios');
+      const already = localStorage.getItem('vs_default_ideal_applied') === '1';
+      if (hasSaved) return;        // user already has scenarios → we don't overwrite
+      if (already) return;         // already applied once
+
+      // Ideal / positive values
+      const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      set('surface', 1000);
+      set('density', 12);
+      set('externalTemp', 24);
+      set('humidity', 50);
+      set('age', 28);
+      set('targetWeight', 2.2);
+
+      const lossSel = document.getElementById('staticLoss');
+      if (lossSel) lossSel.value = '0.15';
+
+      // Ventilators: realistic + sufficient
+      const cont = document.getElementById('ventilators-container');
+      if (cont) {
+        cont.innerHTML = `
+          <div class="ventilator-input">
+              <input type="number" placeholder="Capacité (m³/h)" value="15000">
+              <input type="number" placeholder="Nombre" value="4" min="1">
+          </div>
+          <div class="ventilator-input">
+              <input type="number" placeholder="Capacité (m³/h)" value="22000">
+              <input type="number" placeholder="Nombre" value="6" min="1">
+          </div>
+          <div class="ventilator-input">
+              <input type="number" placeholder="Capacité (m³/h)" value="42000">
+              <input type="number" placeholder="Nombre" value="4" min="1">
+          </div>
+        `;
+      }
+
+      // Reconnect listeners if available
+      if (typeof window.setupEventListeners === 'function') window.setupEventListeners();
+
+      // Give a "virtual" scenario name (not saved) for the report header
+      if (window.AppState) {
+        window.AppState.currentScenario = {
+          id: 0,
+          name: "Scénario Idéal (démo)",
+          date: new Date().toISOString(),
+          inputs: (typeof window.getInputs === 'function') ? window.getInputs() : null
+        };
+      }
+
+      localStorage.setItem('vs_default_ideal_applied', '1');
+    } catch (e) {
+      console.warn('Ideal scenario skipped:', e);
+    }
+  }
+
+  // --- Executive summary card injection + update
+  function ensureExecutiveCard() {
+    const resultsMain = $('#module-results .main-content') || $('#module-results .main-content') || $('.main-content');
+    if (!resultsMain) return;
+
+    if (!$('#vs-exec-summary', resultsMain)) {
+      const card = document.createElement('div');
+      card.className = 'card vs-exec-card';
+      card.id = 'vs-exec-summary';
+      card.innerHTML = `
+        <div class="card-title">
+          <span>🧠 Résumé exécutif</span>
+          <span class="icon">✅</span>
+        </div>
+        <div class="vs-exec-row">
+          <div class="vs-exec-lines" id="vs-exec-lines"></div>
+          <div class="vs-badge ok" id="vs-exec-badge">OK</div>
+        </div>
+      `;
+      // insert at top
+      resultsMain.insertBefore(card, resultsMain.firstChild);
+    }
+  }
+
+  function computeStatus(results) {
+    // Simple but robust: THI + padcooling + fan deficit
+    const thi = parseFloat(results?.thi || '0');
+    const thiStatus = results?.thiStatus || 'good';
+    const deficit = Number(results?.fanDeficit || 0);
+    const needsPad = !!results?.needsPadCooling;
+
+    if (thiStatus === 'danger' || thi >= 80 || deficit >= 3) return { level: 'crit', label: 'CRITIQUE' };
+    if (thiStatus === 'warning' || thi >= 75 || deficit > 0 || needsPad) return { level: 'warn', label: 'VIGILANCE' };
+    return { level: 'ok', label: 'OK' };
+  }
+
+  function updateExecutiveSummary(results) {
+    ensureExecutiveCard();
+    const lines = $('#vs-exec-lines');
+    const badge = $('#vs-exec-badge');
+    if (!lines || !badge || !results) return;
+
+    const status = computeStatus(results);
+
+    const cap = (typeof window.formatNumber === 'function') ? window.formatNumber(results.totalCapacity) : (results.totalCapacity || '');
+    const need = (typeof window.formatNumber === 'function') ? window.formatNumber(results.tunnelVentilation) : (results.tunnelVentilation || '');
+    const fansNeed = results.totalFansRequired;
+    const fansHave = results.totalFansAvailable;
+    const thiTxt = results.thi;
+
+    lines.innerHTML = `
+      <div><b>THI :</b> ${thiTxt} — <b>Pad-cooling :</b> ${results.needsPadCooling ? 'Oui (seuil dépassé)' : 'Non requis'}</div>
+      <div><b>Ventilation :</b> besoin ≈ <b>${need}</b> m³/h | capacité ≈ <b>${cap}</b> m³/h</div>
+      <div><b>Ventilateurs :</b> requis <b>${fansNeed}</b> | disponibles <b>${fansHave}</b> ${results.fanDeficit > 0 ? `— déficit <b>${results.fanDeficit}</b>` : '— suffisant ✅'}</div>
+    `;
+
+    badge.className = 'vs-badge ' + status.level;
+    badge.textContent = status.label;
+  }
+
+  // --- Optimization priorities visual: convert existing optimizationText list into cards
+  function enhanceOptimizationUI() {
+    const out = document.getElementById('optimizationOutput');
+    const text = document.getElementById('optimizationText');
+    if (!out || !text) return;
+
+    // only once
+    if (document.getElementById('vs-priority-wrap')) return;
+
+    const wrap = document.createElement('div');
+    wrap.id = 'vs-priority-wrap';
+    wrap.className = 'vs-priority-grid';
+
+    const p1 = document.createElement('div');
+    p1.className = 'vs-priority p1';
+    p1.innerHTML = `<div class="p-title">Priorité #1</div><div class="p-sub" id="vs-p1">—</div>`;
+
+    const p2 = document.createElement('div');
+    p2.className = 'vs-priority p2';
+    p2.innerHTML = `<div class="p-title">Priorité #2</div><div class="p-sub" id="vs-p2">—</div>`;
+
+    const p3 = document.createElement('div');
+    p3.className = 'vs-priority p3';
+    p3.innerHTML = `<div class="p-title">Priorité #3</div><div class="p-sub" id="vs-p3">—</div>`;
+
+    wrap.appendChild(p1); wrap.appendChild(p2); wrap.appendChild(p3);
+    out.insertBefore(wrap, text);
+
+    function fillFromText() {
+      const html = text.innerHTML || '';
+      const plain = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+
+      // best-effort extraction
+      const pick = (keyword) => {
+        const idx = plain.toLowerCase().indexOf(keyword.toLowerCase());
+        if (idx < 0) return null;
+        return plain.slice(idx).split('✅').slice(0,2).join('✅').slice(0, 220).trim();
+      };
+
+      const t1 = pick('Priorité #1') || 'Augmenter vitesse d’air (mode tunnel), vérifier entrées/étanchéité.';
+      const t2 = pick('Priorité #2') || 'Réduire pertes/pression (maintenance : filets/pad/volets) pour récupérer du débit réel.';
+      const t3 = pick('Priorité #3') || 'Si THI élevé : pad-cooling + contrôle humidité + débit d’eau uniforme.';
+
+      const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      set('vs-p1', t1);
+      set('vs-p2', t2);
+      set('vs-p3', t3);
+    }
+
+    // initial fill + observer updates
+    fillFromText();
+    const mo = new MutationObserver(fillFromText);
+    mo.observe(text, { childList: true, subtree: true, characterData: true });
+  }
+
+  // --- Report: better preview + modal + email preview
+  function ensureReportModal() {
+    if (document.getElementById('vs-report-modal')) return;
+
+    const modal = document.createElement('div');
+    modal.className = 'vs-modal';
+    modal.id = 'vs-report-modal';
+    modal.innerHTML = `
+      <div class="vs-modal-box">
+        <div class="vs-modal-header">
+          <div class="vs-modal-title">📄 Prévisualisation Rapport & Email</div>
+          <button class="vs-modal-close" type="button" id="vs-modal-close">Fermer ✖</button>
+        </div>
+        <div class="vs-modal-tabs">
+          <button class="vs-modal-tab active" type="button" data-tab="vs-panel-report">Rapport</button>
+          <button class="vs-modal-tab" type="button" data-tab="vs-panel-email">Email</button>
+        </div>
+        <div class="vs-modal-panel active" id="vs-panel-report">
+          <div id="vs-modal-report-html"></div>
+        </div>
+        <div class="vs-modal-panel" id="vs-panel-email">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px;">
+            <div>
+              <div style="font-weight:800;margin-bottom:6px;">Destinataire</div>
+              <input class="email-input" id="vs-email-to" placeholder="ex: client@exemple.com">
+            </div>
+            <div>
+              <div style="font-weight:800;margin-bottom:6px;">Sujet</div>
+              <input class="email-input" id="vs-email-subject" value="Rapport Ventilation Avicole - VentiSmart Pro">
+            </div>
+          </div>
+          <div style="font-weight:800;margin-bottom:6px;">Contenu (modifiable)</div>
+          <div class="vs-mono" id="vs-email-body"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+            <button class="btn btn-success" type="button" id="vs-email-send">📧 Envoyer (mailto)</button>
+            <button class="btn btn-primary" type="button" id="vs-email-copy">📋 Copier</button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    // close
+    document.getElementById('vs-modal-close').addEventListener('click', () => modal.style.display = 'none');
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+
+    // tabs
+    $$('.vs-modal-tab', modal).forEach(btn => {
+      btn.addEventListener('click', () => {
+        $$('.vs-modal-tab', modal).forEach(b => b.classList.toggle('active', b === btn));
+        $$('.vs-modal-panel', modal).forEach(p => p.classList.toggle('active', p.id === btn.dataset.tab));
+      });
+    });
+
+    // email actions
+    document.getElementById('vs-email-copy').addEventListener('click', async () => {
+      const txt = (document.getElementById('vs-email-body').textContent || '').trim();
+      try { await navigator.clipboard.writeText(txt); alert('✅ Email copié !'); }
+      catch { alert('Copie impossible: sélectionne le texte et copie manuellement.'); }
+    });
+
+    document.getElementById('vs-email-send').addEventListener('click', () => {
+      const to = (document.getElementById('vs-email-to').value || '').trim();
+      const subject = (document.getElementById('vs-email-subject').value || '').trim();
+      const body = (document.getElementById('vs-email-body').textContent || '').trim();
+      if (!to) { alert("Veuillez entrer une adresse email"); return; }
+      const mailto = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailto;
+    });
+  }
+
+  function buildRichReportHTML(results) {
+    const inputs = (typeof window.getInputs === 'function') ? window.getInputs() : {};
+    const fmt = (n) => (typeof window.formatNumber === 'function') ? window.formatNumber(n) : (n ?? '');
+    const scenarioName = window.AppState?.currentScenario?.name || 'Non sauvegardé';
+
+    const thiStatus = computeStatus(results);
+    const badgeClass = thiStatus.level === 'crit' ? 'status-danger' : (thiStatus.level === 'warn' ? 'status-warning' : 'status-good');
+    const badgeTxt = thiStatus.label;
+
+    // Ventilators list
+    let fanLines = '';
+    try {
+      const vs = (typeof window.getVentilators === 'function') ? window.getVentilators() : (inputs.ventilators || []);
+      fanLines = vs.map(v => `• ${fmt(v.capacity)} m³/h × ${v.count} = ${fmt(v.capacity*v.count)} m³/h`).join('<br>');
+    } catch { fanLines = '—'; }
+
+    // ROI (if available on UI)
+    const roiInvestment = document.getElementById('roi-investment')?.textContent || '—';
+    const roiAnnual = document.getElementById('roi-annual-savings')?.textContent || '—';
+    const roiPayback = document.getElementById('roi-payback')?.textContent || '—';
+    const roiPct = document.getElementById('roi-percentage')?.textContent || '—';
+
+    // Optimization text (if any)
+    const optText = document.getElementById('optimizationText')?.innerText?.trim() || '';
+
+    return `
+      <div class="vs-report-block">
+        <div class="vs-report-h">1) Contexte & scénario</div>
+        <div><b>Scénario :</b> ${scenarioName}</div>
+        <div><b>Date :</b> ${new Date().toLocaleString()}</div>
+        <div style="margin-top:8px;">
+          <span class="status-badge ${badgeClass}">${badgeTxt}</span>
+          <span style="margin-left:10px;"><b>THI :</b> ${results.thi} | <b>Pad-cooling :</b> ${results.needsPadCooling ? 'Obligatoire' : 'Non requis'}</span>
+        </div>
+      </div>
+
+      <div class="vs-report-block">
+        <div class="vs-report-h">2) Paramètres d’entrée</div>
+        <div class="vs-report-grid">
+          <div>
+            <b>Surface :</b> ${inputs.surface} m²<br>
+            <b>Densité :</b> ${inputs.density} kg/m²<br>
+            <b>Âge :</b> ${inputs.age} j<br>
+            <b>Poids cible :</b> ${inputs.targetWeight} kg
+          </div>
+          <div>
+            <b>Température ext. :</b> ${inputs.temp} °C<br>
+            <b>Humidité :</b> ${inputs.humidity} %<br>
+            <b>Pertes/pression :</b> ${document.getElementById('staticLoss')?.selectedOptions?.[0]?.textContent || '—'}
+          </div>
+        </div>
+      </div>
+
+      <div class="vs-report-block">
+        <div class="vs-report-h">3) Résultats ventilation (chiffrés)</div>
+        <div class="vs-report-grid">
+          <div>
+            <b>Poids total :</b> ${fmt(results.totalWeight)} kg<br>
+            <b>Ventilation minimum :</b> ${fmt(results.minVentilation)} m³/h<br>
+            <b>Ventilation tunnel :</b> ${fmt(results.tunnelVentilation)} m³/h
+          </div>
+          <div>
+            <b>Capacité totale :</b> ${fmt(results.totalCapacity)} m³/h<br>
+            <b>Ventilateurs requis :</b> ${results.totalFansRequired}<br>
+            <b>Ventilateurs dispo :</b> ${results.totalFansAvailable}
+            ${results.fanDeficit > 0 ? `<br><b style="color:#b00020;">Déficit :</b> ${results.fanDeficit}` : `<br><b style="color:#155724;">Suffisant ✅</b>`}
+          </div>
+        </div>
+      </div>
+
+      <div class="vs-report-block">
+        <div class="vs-report-h">4) Parc ventilateurs (détail)</div>
+        <div style="color:#333;">${fanLines || '—'}</div>
+      </div>
+
+      <div class="vs-report-block">
+        <div class="vs-report-h">5) Rentabilité (ROI)</div>
+        <div class="vs-report-grid">
+          <div><b>Investissement :</b> ${roiInvestment}<br><b>Économies annuelles :</b> ${roiAnnual}</div>
+          <div><b>Retour :</b> ${roiPayback}<br><b>ROI :</b> ${roiPct}</div>
+        </div>
+      </div>
+
+      <div class="vs-report-block">
+        <div class="vs-report-h">6) Plan d’optimisation (Priorités)</div>
+        <div class="vs-priority-grid" style="margin-top:0;">
+          <div class="vs-priority p1"><div class="p-title">Priorité #1</div><div class="p-sub">${document.getElementById('vs-p1')?.textContent || '—'}</div></div>
+          <div class="vs-priority p2"><div class="p-title">Priorité #2</div><div class="p-sub">${document.getElementById('vs-p2')?.textContent || '—'}</div></div>
+          <div class="vs-priority p3"><div class="p-title">Priorité #3</div><div class="p-sub">${document.getElementById('vs-p3')?.textContent || '—'}</div></div>
+        </div>
+        ${optText ? `<div style="margin-top:10px;color:#444;"><b>Détails :</b><br>${optText.replace(/\n/g,'<br>')}</div>` : ''}
+      </div>
+
+      <div class="vs-report-block">
+        <div class="vs-report-h">7) Conclusion & recommandations</div>
+        <div style="color:#333;line-height:1.45;">
+          • Objectif : maintenir THI sous seuil critique via vitesse d’air + gestion des entrées.<br>
+          • Sécurité : groupe électrogène + alarme ventilation indispensables.<br>
+          • Maintenance : réduction des pertes = levier ROI #1 (débit réel récupéré).
+        </div>
+      </div>
+
+      <div class="vs-report-block">
+        <div class="vs-report-h">8) Signature</div>
+        <div style="color:#333;">
+          <b>M.Sc Adlane Belouam</b><br>
+          Directeur recherche et développement<br>
+          Inoiatech Biocybernétiques – Algérie<br>
+          +213 559 609 101 | contact@inoiatech.dz
+        </div>
+      </div>
+    `;
+  }
+
+  // Override report preview (richer) + provide modal preview
+  function installReportEnhancements() {
+    ensureReportModal();
+
+    // Add "Preview" buttons in report actions
+    const reportActions = document.querySelector('.report-actions');
+    if (reportActions && !document.getElementById('vs-btn-preview')) {
+      const btnPreview = document.createElement('button');
+      btnPreview.className = 'btn btn-info';
+      btnPreview.type = 'button';
+      btnPreview.id = 'vs-btn-preview';
+      btnPreview.textContent = '👁️ Prévisualiser';
+      btnPreview.addEventListener('click', () => {
+        const r = window.AppState?.currentData?.results;
+        if (!r) { alert('Aucun résultat à prévisualiser. Lance un calcul.'); return; }
+        const modal = document.getElementById('vs-report-modal');
+        document.getElementById('vs-modal-report-html').innerHTML = buildRichReportHTML(r);
+        // also prep email
+        const emailTxt = (typeof window.generateEmailBody === 'function') ? window.generateEmailBody() : '';
+        document.getElementById('vs-email-body').textContent = emailTxt;
+        modal.style.display = 'flex';
+        // default tab report
+        $$('.vs-modal-tab', modal).forEach(b => b.classList.toggle('active', b.dataset.tab === 'vs-panel-report'));
+        $$('.vs-modal-panel', modal).forEach(p => p.classList.toggle('active', p.id === 'vs-panel-report'));
+      });
+
+      const btnEmailPreview = document.createElement('button');
+      btnEmailPreview.className = 'btn btn-success';
+      btnEmailPreview.type = 'button';
+      btnEmailPreview.id = 'vs-btn-email-preview';
+      btnEmailPreview.textContent = '📧 Prévisualiser Email';
+      btnEmailPreview.addEventListener('click', () => {
+        const r = window.AppState?.currentData?.results;
+        if (!r) { alert('Aucun résultat. Lance un calcul.'); return; }
+        const modal = document.getElementById('vs-report-modal');
+        document.getElementById('vs-modal-report-html').innerHTML = buildRichReportHTML(r);
+        const emailTxt = (typeof window.generateEmailBody === 'function') ? window.generateEmailBody() : '';
+        document.getElementById('vs-email-body').textContent = emailTxt;
+        modal.style.display = 'flex';
+        // switch to Email tab
+        $$('.vs-modal-tab', modal).forEach(b => b.classList.toggle('active', b.dataset.tab === 'vs-panel-email'));
+        $$('.vs-modal-panel', modal).forEach(p => p.classList.toggle('active', p.id === 'vs-panel-email'));
+      });
+
+      reportActions.appendChild(btnPreview);
+      reportActions.appendChild(btnEmailPreview);
+    }
+
+    // Override generateReportPreview to render richer preview inside existing report-content too
+    window.generateReportPreview = function(results) {
+      const container = document.getElementById('report-content');
+      if (!container || !results) return;
+      container.innerHTML = buildRichReportHTML(results);
+    };
+
+    // Override showEmailForm to open preview modal (instead of showing small inline form)
+    if (typeof window.showEmailForm === 'function') {
+      window.showEmailForm = function() {
+        // Ensure results exist
+        const r = window.AppState?.currentData?.results;
+        if (!r) { alert('Aucun résultat. Lance un calcul.'); return; }
+        const modal = document.getElementById('vs-report-modal');
+        document.getElementById('vs-modal-report-html').innerHTML = buildRichReportHTML(r);
+        const emailTxt = (typeof window.generateEmailBody === 'function') ? window.generateEmailBody() : '';
+        document.getElementById('vs-email-body').textContent = emailTxt;
+        modal.style.display = 'flex';
+        // go to email tab
+        $$('.vs-modal-tab', modal).forEach(b => b.classList.toggle('active', b.dataset.tab === 'vs-panel-email'));
+        $$('.vs-modal-panel', modal).forEach(p => p.classList.toggle('active', p.id === 'vs-panel-email'));
+      };
+    }
+  }
+
+  // Hook into updateInterface without breaking it
+  function hookUpdateInterface() {
+    if (typeof window.updateInterface !== 'function') return;
+    if (window.__vs_update_hooked) return;
+
+    const original = window.updateInterface;
+    window.updateInterface = function(results) {
+      original(results);
+      try { updateExecutiveSummary(results); } catch(e){}
+      try { installReportEnhancements(); } catch(e){}
+      try { enhanceOptimizationUI(); } catch(e){}
+    };
+    window.__vs_update_hooked = true;
+  }
+
+  // Ensure "Optimiser" opens Optimization module automatically (nice UX)
+  function hookOptimizeButton() {
+    if (window.__vs_opt_hooked) return;
+    const btn = document.querySelector('button[onclick="optimizeVentilation()"]');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        // allow optimizeVentilation to run, then switch
+        setTimeout(() => setActiveModule('module-optimization'), 50);
+      });
+      window.__vs_opt_hooked = true;
+    }
+  }
+
+  // Boot sequence
+  document.addEventListener('DOMContentLoaded', function() {
+    // 1) apply ideal scenario (only if no saved scenarios)
+    applyIdealScenarioIfNeeded();
+
+    // 2) hook UI functions
+    hookUpdateInterface();
+    hookOptimizeButton();
+
+    // 3) run initial calculation if available
+    if (typeof window.calculateVentilation === 'function') {
+      try { window.calculateVentilation(); } catch(e){}
+    }
+
+    // 4) start on Results module
+    setTimeout(() => setActiveModule('module-results'), 80);
+  });
+})();
+</script>
+<!-- ==========================
+     END ENHANCEMENTS PACK
+     ========================== -->
+<script>
+/* ==========================
+   VENTISMART MINI PATCH
+   - Start on Results with Ideal Scenario (always)
+   - THI corrected when Pad-cooling is required (Pad assumed ON)
+   ========================== */
+(function () {
+  // Réglage: réduction THI quand pad-cooling est "appliqué"
+  // (Tu peux tester 8, 10, 12 selon tes conditions réelles)
+  const PAD_THI_REDUCTION = 10;
+
+  // 1) Forcer scénario idéal au démarrage (même si scénarios existent)
+  function forceIdealScenario() {
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+
+    // Scénario positif / idéal (THI bas)
+    set('surface', 1000);
+    set('density', 12);
+    set('externalTemp', 24);
+    set('humidity', 50);
+    set('age', 28);
+    set('targetWeight', 2.2);
+
+    const lossSel = document.getElementById('staticLoss');
+    if (lossSel) lossSel.value = '0.15';
+
+    const cont = document.getElementById('ventilators-container');
+    if (cont) {
+      cont.innerHTML = `
+        <div class="ventilator-input">
+            <input type="number" placeholder="Capacité (m³/h)" value="15000">
+            <input type="number" placeholder="Nombre" value="4" min="1">
+        </div>
+        <div class="ventilator-input">
+            <input type="number" placeholder="Capacité (m³/h)" value="22000">
+            <input type="number" placeholder="Nombre" value="6" min="1">
+        </div>
+        <div class="ventilator-input">
+            <input type="number" placeholder="Capacité (m³/h)" value="42000">
+            <input type="number" placeholder="Nombre" value="4" min="1">
+        </div>
+      `;
+    }
+
+    // Re-brancher les listeners si la fonction existe
+    if (typeof window.setupEventListeners === 'function') {
+      try { window.setupEventListeners(); } catch(e) {}
+    }
+
+    // Nom de scénario “démo” (pour rapport / affichage si utilisé)
+    if (window.AppState) {
+      window.AppState.currentScenario = {
+        id: 0,
+        name: "Scénario Idéal (démarrage)",
+        date: new Date().toISOString()
+      };
+    }
+  }
+
+  // 2) Appliquer l'effet PAD-COOLING dans les résultats
+  // => On “corrige” le THI et le statut quand pad requis, car pad supposé ON.
+  function installPadCoolingTHIPatch() {
+    if (typeof window.performCalculations !== 'function') return;
+    if (window.__vs_pad_thi_patched) return;
+
+    const original = window.performCalculations;
+
+    window.performCalculations = function(inputs) {
+      const res = original(inputs);
+
+      // THI original
+      const thiRaw = parseFloat(res.thi || '0');
+
+      // Si pad-cooling requis, on considère PAD APPLIQUÉ => THI "corrigé"
+      if (res.needsPadCooling) {
+        const thiEff = Math.max(0, thiRaw - PAD_THI_REDUCTION);
+
+        // On remplace le THI utilisé par l’UI (pour que le statut ne soit plus frustrant)
+        res.thi = thiEff.toFixed(1);
+
+        // Recalcul du statut THI selon seuils existants
+        if (thiEff > (window.AlgeriaDB?.norms?.thi_danger ?? 80)) res.thiStatus = 'danger';
+        else if (thiEff > (window.AlgeriaDB?.norms?.thi_critical ?? 75)) res.thiStatus = 'warning';
+        else res.thiStatus = 'good';
+
+        // Marqueur "pad appliqué"
+        res.padCoolingApplied = true;
+        res.thiRaw = thiRaw.toFixed(1);
+
+        // IMPORTANT :
+        // On met needsPadCooling=false pour que le résumé/badge passe à OK si THI corrigé est OK
+        // (sinon le système de badge reste en "Vigilance" juste parce que pad requis)
+        res.needsPadCooling = false;
+      }
+
+      return res;
+    };
+
+    // Après updateInterface, on affiche une info claire si pad a été appliqué
+    if (typeof window.updateInterface === 'function' && !window.__vs_update_ui_note) {
+      const u0 = window.updateInterface;
+      window.updateInterface = function(results) {
+        u0(results);
+
+        if (results && results.padCoolingApplied) {
+          const thiEl = document.getElementById('thi-index');
+          if (thiEl) thiEl.textContent = results.thi + " (pad)";
+
+          const padStatus = document.getElementById('padcooling-status');
+          if (padStatus) padStatus.textContent = "APPLIQUÉ (THI corrigé)";
+
+          const thiAlert = document.getElementById('thi-alert');
+          if (thiAlert) {
+            thiAlert.className = 'alert info';
+            thiAlert.innerHTML = `<strong>💧 PAD-COOLING APPLIQUÉ :</strong> THI brut ${results.thiRaw} → THI corrigé ${results.thi}`;
+          }
+
+          const padAlert = document.getElementById('padcooling-alert');
+          if (padAlert) {
+            padAlert.style.display = 'none'; // on évite l'alarme “REQUIS” si on l'a appliqué
+          }
+        }
+      };
+      window.__vs_update_ui_note = true;
+    }
+
+    window.__vs_pad_thi_patched = true;
+  }
+
+  // 3) Démarrer sur Résultats
+  function startOnResults() {
+    // compatible avec ton système tabs/data-module
+    const btn = document.querySelector('.tab-btn[data-module="module-results"]');
+    if (btn) btn.click();
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    // Appliquer patch + scénario idéal
+    installPadCoolingTHIPatch();
+    forceIdealScenario();
+
+    // Recalcul
+    if (typeof window.calculateVentilation === 'function') {
+      try { window.calculateVentilation(); } catch(e) {}
+    }
+
+    // Démarrer sur Résultats
+    setTimeout(startOnResults, 50);
+  });
+})();
+</script>
+<script>
+/* ==========================
+   VENTISMART PAD-COOLING CONTROL (ONE-PASTE)
+   - Switch Pad ON/OFF
+   - Slider efficacité (0–100%)
+   - THI "corrigé" en temps réel
+   - Statut padcooling revient automatiquement à CRITIQUE si THI remonte
+   ========================== */
+(function () {
+  const $ = (sel, root=document) => { try { return root.querySelector(sel); } catch(e){ return null; } };
+
+  // Réglages: gain max (quand efficacité=100%)
+  // Tu peux ajuster si besoin (8 à 14)
+  const PAD_MAX_THI_REDUCTION = 12;
+
+  function getPadState() {
+    const on = localStorage.getItem('vs_pad_on');
+    const eff = localStorage.getItem('vs_pad_eff');
+    return {
+      on: on === null ? true : on === '1',
+      eff: eff === null ? 70 : Math.max(0, Math.min(100, parseInt(eff, 10) || 0))
+    };
+  }
+
+  function setPadState({on, eff}) {
+    localStorage.setItem('vs_pad_on', on ? '1' : '0');
+    localStorage.setItem('vs_pad_eff', String(eff));
+  }
+
+  function computePadReduction(thiRaw) {
+    const {on, eff} = getPadState();
+    if (!on) return 0;
+    // réduction proportionnelle
+    const red = PAD_MAX_THI_REDUCTION * (eff / 100);
+    // garde-fou : si THI bas, ne pas "sur-corriger"
+    return Math.max(0, Math.min(red, thiRaw - 55));
+  }
+
+  // UI: injecter les contrôles dans la sidebar (section Paramètres Algérie)
+  function injectPadControls() {
+    if ($('#vs-pad-controls')) return;
+
+    // on les place près de Température/Humidité (le plus logique)
+    const tempGroup = $('#externalTemp')?.closest('.input-group');
+    const where = tempGroup?.parentElement || $('.sidebar');
+
+    if (!where) return;
+
+    const st = getPadState();
+    const wrap = document.createElement('div');
+    wrap.className = 'sidebar-section';
+    wrap.id = 'vs-pad-controls';
+    wrap.innerHTML = `
+      <h2 class="sidebar-title">💧 Pad-cooling (contrôle)</h2>
+
+      <div class="input-group">
+        <label style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <span>Pad ON/OFF</span>
+          <span style="display:flex;align-items:center;gap:8px;">
+            <input type="checkbox" id="vs-pad-on" ${st.on ? 'checked' : ''} style="transform:scale(1.2);">
+            <span id="vs-pad-on-label" style="font-weight:800;color:${st.on ? '#155724' : '#721c24'};">
+              ${st.on ? 'ON' : 'OFF'}
+            </span>
+          </span>
+        </label>
+        <div style="font-size:.85rem;color:#666;margin-top:6px;">
+          Astuce : OFF = tu simules une panne ou un arrêt volontaire.
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="vs-pad-eff">
+          Efficacité pad-cooling : <b><span id="vs-pad-eff-val">${st.eff}</span>%</b>
+        </label>
+        <input type="range" id="vs-pad-eff" min="0" max="100" value="${st.eff}">
+        <div style="display:flex;justify-content:space-between;font-size:.8rem;color:#666;">
+          <span>0%</span><span>50%</span><span>100%</span>
+        </div>
+        <div style="font-size:.85rem;color:#666;margin-top:6px;">
+          Ce réglage impacte le <b>THI corrigé</b>. (Réduction max ≈ ${PAD_MAX_THI_REDUCTION})
+        </div>
+      </div>
+    `;
+
+    // Insérer juste après le bloc climat si possible, sinon fin sidebar
+    where.appendChild(wrap);
+
+    // listeners
+    $('#vs-pad-on')?.addEventListener('change', () => {
+      const on = $('#vs-pad-on').checked;
+      const eff = parseInt($('#vs-pad-eff')?.value || '70', 10);
+      setPadState({on, eff});
+      $('#vs-pad-on-label').textContent = on ? 'ON' : 'OFF';
+      $('#vs-pad-on-label').style.color = on ? '#155724' : '#721c24';
+      rerun();
+    });
+
+    $('#vs-pad-eff')?.addEventListener('input', () => {
+      const on = $('#vs-pad-on')?.checked ?? true;
+      const eff = parseInt($('#vs-pad-eff').value, 10);
+      $('#vs-pad-eff-val').textContent = eff;
+      setPadState({on, eff});
+      rerun();
+    });
+  }
+
+  // Patch calculs: conserver THI brut, produire THI corrigé + statut adapté
+  function patchPerformCalculations() {
+    if (typeof window.performCalculations !== 'function') return;
+    if (window.__vs_pad_control_patched) return;
+
+    const original = window.performCalculations;
+
+    window.performCalculations = function(inputs) {
+      const res = original(inputs);
+
+      // THI brut
+      const thiRaw = parseFloat(res.thi || '0');
+      res.thiRaw = isFinite(thiRaw) ? thiRaw.toFixed(1) : String(res.thi);
+
+      // Correction pad-cooling (si pad ON)
+      const red = computePadReduction(thiRaw);
+      const thiEff = Math.max(0, thiRaw - red);
+
+      // Valeur affichée = THI corrigé (si pad ON), sinon brut
+      const {on} = getPadState();
+      res.thi = thiEff.toFixed(1);
+      res.padCoolingApplied = on && red > 0;
+      res.padCoolingReduction = red.toFixed(1);
+
+      // Statut THI selon seuils existants
+      const thiDanger = window.AlgeriaDB?.norms?.thi_danger ?? 80;
+      const thiCritical = window.AlgeriaDB?.norms?.thi_critical ?? 75;
+
+      if (thiEff > thiDanger) res.thiStatus = 'danger';
+      else if (thiEff > thiCritical) res.thiStatus = 'warning';
+      else res.thiStatus = 'good';
+
+      // Le pad est "requis" si THI brut dépasse le seuil padcooling_threshold
+      // MAIS si pad OFF et THI brut haut, on doit afficher URGENCE.
+      const padThreshold = window.AlgeriaDB?.norms?.padcooling_threshold ?? 80;
+      res.needsPadCooling = thiRaw > padThreshold;
+
+      return res;
+    };
+
+    window.__vs_pad_control_patched = true;
+  }
+
+  // Patch UI: rendre le statut padcooling cohérent (redevient critique si THI remonte)
+  function patchUpdateInterface() {
+    if (typeof window.updateInterface !== 'function') return;
+    if (window.__vs_pad_ui_patched) return;
+
+    const original = window.updateInterface;
+
+    window.updateInterface = function(results) {
+      original(results);
+
+      // THI affichage (avec indication brut/corrigé)
+      const thiEl = document.getElementById('thi-index');
+      if (thiEl && results) {
+        const {on, eff} = getPadState();
+        if (results.padCoolingApplied) {
+          thiEl.textContent = `${results.thi} (pad ${eff}%)`;
+        } else {
+          thiEl.textContent = `${results.thiRaw || results.thi} (sans pad)`;
+        }
+      }
+
+      // Statut padcooling
+      const padStatus = document.getElementById('padcooling-status');
+      if (padStatus && results) {
+        const {on, eff} = getPadState();
+
+        if (!on && results.needsPadCooling) {
+          padStatus.textContent = "REQUIS (PAD OFF) — RISQUE";
+        } else if (on && results.needsPadCooling) {
+          padStatus.textContent = `APPLIQUÉ (${eff}%) — THI corrigé`;
+        } else {
+          padStatus.textContent = "Non requis";
+        }
+      }
+
+      // Alertes: si THI corrigé remonte, le statut redevient critique automatiquement
+      const thiAlert = document.getElementById('thi-alert');
+      const padAlert = document.getElementById('padcooling-alert');
+
+      if (results && thiAlert) {
+        const thiEff = parseFloat(results.thi || '0');
+        const {on} = getPadState();
+
+        if (thiEff > (window.AlgeriaDB?.norms?.thi_danger ?? 80)) {
+          thiAlert.className = 'alert';
+          thiAlert.innerHTML = `<strong>🚨 STRESS THERMIQUE CRITIQUE:</strong> THI ${results.thi} ${results.padCoolingApplied ? `(corrigé, -${results.padCoolingReduction})` : '(brut)'} — Action immédiate`;
+          if (padAlert) {
+            padAlert.style.display = results.needsPadCooling ? 'block' : 'none';
+            if (!on && results.needsPadCooling) {
+              padAlert.className = 'alert padcooling-alert';
+              padAlert.innerHTML = `<strong>💧 PAD-COOLING REQUIS:</strong> PAD est OFF → active-le ou augmente l’efficacité.`;
+            }
+          }
+        } else if (thiEff > (window.AlgeriaDB?.norms?.thi_critical ?? 75)) {
+          thiAlert.className = 'alert warning';
+          thiAlert.innerHTML = `<strong>⚠️ VIGILANCE:</strong> THI ${results.thi} — optimiser vitesse d’air / pad si nécessaire`;
+          if (padAlert) padAlert.style.display = results.needsPadCooling ? 'block' : 'none';
+        } else {
+          thiAlert.className = 'alert success';
+          thiAlert.innerHTML = `<strong>✅ CONDITIONS OK:</strong> THI ${results.thi} — confort acceptable`;
+          if (padAlert) padAlert.style.display = 'none';
+        }
+      }
+    };
+
+    window.__vs_pad_ui_patched = true;
+  }
+
+  function rerun() {
+    if (typeof window.calculateVentilation === 'function') {
+      try { window.calculateVentilation(); } catch(e) {}
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    patchPerformCalculations();
+    patchUpdateInterface();
+    injectPadControls();
+    // recalcul immédiat pour synchroniser tout
+    rerun();
+  });
+})();
+</script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js");
+    });
+  }
+</script>
+
+</body>
+</html>
